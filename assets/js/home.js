@@ -15,16 +15,19 @@ const lerpAng = (a, b, u) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI)
 const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
 // ---------- cards ----------
-const FILES = []; for (let n = 1; n <= 48; n++) if (![10, 27, 43].includes(n)) FILES.push(n);
-const pad = n => 'c' + String(n).padStart(2, '0');
+// card photos = real Diamond Talk pieces (frames from their own reels/posts), 480x640
+const seq = (c, n, skip = []) => Array.from({ length: n }, (_, i) => c + '-' + String(i + 1).padStart(2, '0')).filter(f => !skip.includes(f));
+const FILES = [...seq('chains', 16), ...seq('pendants', 15, ['pendants-13']), ...seq('bracelets', 9), ...seq('rings', 8), ...seq('watches', 22)];
+const pad = f => f;
+const c = (k, ...n) => n.map(i => k + '-' + String(i).padStart(2, '0'));
 const CATS = [
-  [11, 12, 13, 15, 16, 17, 25],                 // Chains (Cuban links)
-  [1, 2, 3, 4, 5, 6, 8, 34, 35, 36],            // Pendants
-  [19, 20, 21, 18],                             // Tennis
-  [22, 23, 24, 26, 14],                         // Bracelets
-  [28, 29, 30, 31, 32, 33],                     // Rings
-  [37, 38, 39, 40, 41, 42, 44, 45],             // Watches
-  [46, 47, 48, 1, 29, 9, 36, 33],               // Custom
+  c('chains', 5, 6, 7, 12, 13, 14).concat(c('bracelets', 3)),       // Chains (Cuban links)
+  c('pendants', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15),      // Pendants
+  c('chains', 1, 2, 3, 4, 8, 9, 10, 11),                             // Tennis
+  c('bracelets', 1, 2, 4, 5, 6, 7, 8, 9).concat(c('chains', 15, 16)), // Bracelets
+  c('rings', 1, 2, 3, 4, 5, 6, 7, 8),                                // Rings
+  c('watches', 1, 3, 5, 7, 8, 10, 11, 13, 15, 17, 18, 19, 20, 21, 22), // Watches
+  c('pendants', 3, 7, 6, 9, 15).concat(c('rings', 1, 4), c('chains', 14), c('pendants', 11)), // Custom
 ];
 const texIndex = n => FILES.indexOf(n);
 const N = 84, CW = 112, CH = CW * 4 / 3;
@@ -76,6 +79,7 @@ void main(){
   float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - radius;
   float a = clamp(.5 - d / px, 0., 1.);
   vec3 c = mix(texture2D(mapA, vUv).rgb, texture2D(mapB, vUv).rgb, mixAB);
+  float rim = clamp(1. - abs(d + 1.2 * px) / (1.2 * px), 0., 1.); c = mix(c, vec3(.98, .97, .95), rim * .22); // hairline edge so black-on-black cards read as glass
   gl_FragColor = vec4(c, a * opacity);
   if (gl_FragColor.a < .003) discard;
 }`;
@@ -254,7 +258,7 @@ function drawRuler(prog) {
   if (ruler.width !== Math.round(r.width * d) || ruler.height !== Math.round(r.height * d)) { ruler.width = Math.round(r.width * d); ruler.height = Math.round(r.height * d); }
   ctx.clearRect(0, 0, ruler.width, ruler.height);
   const gap = 6 * d, n = Math.floor(ruler.height / gap), on = prog * n;
-  for (let j = 0; j <= n; j++) { const near = Math.abs(j - on); ctx.fillStyle = near < 1.5 ? '#1d1d1f' : 'rgba(29,29,31,.22)'; const w = j % 5 === 0 ? ruler.width * .7 : ruler.width * .4; ctx.fillRect(0, j * gap, w, Math.max(1, d)); }
+  for (let j = 0; j <= n; j++) { const near = Math.abs(j - on); ctx.fillStyle = near < 1.5 ? '#faf7f2' : 'rgba(250,247,242,.22)'; const w = j % 5 === 0 ? ruler.width * .7 : ruler.width * .4; ctx.fillRect(0, j * gap, w, Math.max(1, d)); }
 }
 
 // sections on/off

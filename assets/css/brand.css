@@ -1,0 +1,51 @@
+/* Diamond Talk brand layer, loaded after each page's cloned CSS.
+   Type = collection-belooussoff.com's system (base.css, pulled 2026-12-12):
+     --display  condor-extended 600-900, uppercase, line-height .8   (their declared fallback: Archivo at font-stretch 125%)
+     --grotesk  area-normal 900 uppercase 12px + .032em text-stroke  (fallback: Archivo)
+     --grotesk-ext area-extended                                       (fallback: Archivo 125%)
+     --mono     Geist Mono 400 12px for running text
+   Condor + Area are Adobe Fonts; with an Adobe Fonts kit, put their names first in these stacks.
+   Colour = black (Travis 12-12) with Belooussoff's cream #faf7f2 as the light. */
+:root{
+  --display:"condor-extended","Archivo",Impact,sans-serif;
+  --grotesk:"area-normal","Archivo",Inter,sans-serif;
+  --grotesk-ext:"area-extended","Archivo",Inter,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --font-sans:var(--mono);--font-word:var(--display);
+  --cream:#faf7f2;--ink:#242424;
+  --bg:#000;--fg:var(--cream);--glass:rgba(18,18,18,.55);--hairline:rgba(250,247,242,.14);--on-fg:#000;--scrim:rgba(255,255,255,.18);
+  --inverse-bg:#0d0d0d;--inverse-fg:var(--cream);--inverse-muted:#8d8a85;
+}
+body{font-family:var(--mono);font-weight:400;font-size:.8125rem;line-height:1.35;letter-spacing:-.005em}
+
+/* display headlines (Belooussoff #hero h1 / .t-display) */
+.hero__title,.library__title,.categories__body,.shortcut__title,.start__title,.d-display{
+  font-family:var(--display);font-weight:600;font-stretch:125%;text-transform:uppercase;letter-spacing:0;line-height:.86}
+.hero__title{font-size:4.6rem}
+.hero__title-group-2{width:auto}
+.library__title{font-size:4.6rem;max-width:none}
+.categories__body{font-size:clamp(2.6rem,(100svh - 3.25rem)/8.2,4.4rem)}
+.categories__items{gap:.16em}
+.shortcut__title{font-size:5.4rem}
+.start__title{font-size:4.2rem;width:min(60rem,100%)}
+.app-footer__line{font-family:var(--grotesk-ext);font-stretch:125%;font-weight:500;text-transform:uppercase;font-size:2.4rem;line-height:.95}
+@media (width<=1024px){.hero__title,.library__title{font-size:3.6rem}.shortcut__title,.start__title{font-size:3.4rem}}
+@media (width<=640px){.hero__title,.library__title{font-size:2.55rem}.shortcut__title{font-size:2.6rem}.start__title{font-size:2.4rem}.app-footer__line{font-size:1.6rem}}
+@media (width<=640px) and (aspect-ratio<=1){.categories__body{font-size:2.3rem}}
+
+/* running text (Belooussoff body / .t-mono) */
+.hero__texts,.library__copy,.start__text,.app-footer__mail,.app-footer__small,.app-footer__credit,.app-footer__hint{font-family:var(--mono);font-weight:400;font-size:.8125rem;line-height:1.35}
+
+/* nav, buttons, labels (Belooussoff .t-cta / header) */
+.app-nav__link,.app-nav__sign-in,.app-button--s,.app-button--m,.app-button--l,.app-footer__link,.app-footer__title,.d-cta{
+  font-family:var(--grotesk);font-weight:900;text-transform:uppercase;font-size:.75rem;letter-spacing:-.002em;-webkit-text-stroke:.032em currentColor}
+.app-button--l{font-size:.8125rem}
+.app-footer__title{-webkit-text-stroke:0;font-weight:700;color:var(--inverse-muted)}
+.logo-wordmark{font-family:var(--display);font-stretch:125%;font-weight:800}
+.logo-mark{filter:invert(1)}
+.app-footer__wordmark text{font-family:var(--display);font-stretch:125%;font-weight:800}
+.app-footer{border-top:1px solid var(--hairline)}
+.d-mono{font-family:var(--mono);font-weight:400;font-size:.75rem}
+/* blend layers need the light colour on a black page */
+.shortcut{color:var(--cream)}
+.start{--on-media:var(--cream)}
