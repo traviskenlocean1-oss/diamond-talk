@@ -5,3 +5,4 @@ assets/raw
 .gitignore
 wrangler.jsonc
 .wrangler
+worker.js
