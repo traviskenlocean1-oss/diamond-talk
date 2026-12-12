@@ -341,15 +341,5 @@ document.fonts.ready.then(() => { measure(); active = -1; });
 requestAnimationFrame(frame);
 window.__dt = { lenis, stops: STOPS, C0, STEP };
 
-// start: a handful of cards drifting around the closing line (premotio start scene)
-{
-  const wrap = document.querySelector('.start__cards'), r = seeded(77), spots = [[.12, .2], [.82, .14], [.2, .72], [.9, .62], [.06, .48], [.7, .82], [.36, .1], [.6, .06]];
-  const els = spots.map(([x, y], j) => { const im = document.createElement('img'); im.className = 'start__card'; im.alt = ''; im.loading = 'lazy'; im.src = '/assets/img/cards/' + pad(FILES[(j * 11 + 3) % FILES.length]) + '.jpg'; im.style.left = x * 100 + '%'; im.style.top = y * 100 + '%'; wrap.append(im); return { im, a: (r() - .5) * 40, sp: .4 + r() * .6, d: r() * 6 }; });
-  const start = document.querySelector('.start');
-  const tick = () => {
-    const b = start.getBoundingClientRect();
-    if (b.bottom > 0 && b.top < innerHeight) { const k = b.top / innerHeight, tt = performance.now() / 1000; els.forEach(e => { e.im.style.transform = 'translate3d(0,' + (k * 160 * e.sp + Math.sin(tt * .5 + e.d) * 8).toFixed(1) + 'px,0) rotate(' + (e.a + Math.sin(tt * .3 + e.d) * 4).toFixed(1) + 'deg)'; }); }
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
+// start: the drifting thumbnails were cut (12-12, read as low quality); the closing line stands on black.
+

@@ -96,3 +96,93 @@ if (root) {
   document.fonts && document.fonts.ready.then(measure);
   requestAnimationFrame(frame);
 }
+
+// ---------- end frame: Vein & Slab CollectionsMedia (app-*.js), no GSAP on this page so the
+// stripe wipe runs on its own rAF: bars reveal one by one, delay .08*i^1.6, duration .5+.6*i/(n-1),
+// expo-out; the incoming film settles from scale 1.08 on the side it enters from.
+const cmRoot = document.querySelector('.oasis .cm');
+if (cmRoot) {
+  const expoOut = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  const wraps = [...cmRoot.querySelectorAll('.cm__wrap')];
+  const cols = [...cmRoot.querySelectorAll('.cm__column')];
+  const oasis = cmRoot.closest('.oasis');
+  const desktop = matchMedia('(min-width: 1200px)');
+  const reducedM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active = -1, z = 10, loaded = false;
+
+  const load = v => { if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; };
+  const clearMask = w => { w.style.maskImage = w.style.webkitMaskImage = ''; };
+
+  function bars(forward) {
+    const r = cmRoot.getBoundingClientRect(), W = r.width;
+    return cols.map((c, i) => {
+      const b = c.getBoundingClientRect();
+      const s = i === 0 ? 0 : (b.left - r.left) / W * 100, e = i === cols.length - 1 ? 100 : (b.right - r.left) / W * 100;
+      return forward ? { s, e } : { s: 100 - e, e: 100 - s };
+    }).sort((a, b) => a.s - b.s);
+  }
+
+  function crossfadeTo(t) {
+    if (t === active) return;
+    const forward = t > active, dir = forward ? '90deg' : '270deg';
+    const w = wraps[t], v = w.querySelector('video');
+    if (w._raf) cancelAnimationFrame(w._raf);
+    load(v); v.play().catch(() => {});
+    w.classList.add('is-active'); w.style.opacity = 1; w.style.zIndex = ++z;
+    v.style.transformOrigin = forward ? 'left center' : 'right center';
+    const B = bars(forward), n = B.length;
+    const start = performance.now(), me = t;
+    const delay = i => (i === 0 ? 0 : .08 * Math.pow(i, 1.6)) * 1000, dur = i => (.5 + .6 * (n > 1 ? i / (n - 1) : 0)) * 1000;
+    const total = Math.max(...B.map((_, i) => delay(i) + dur(i)), 1000);
+    const step = now => {
+      const el = now - start;
+      const stops = B.map((b, i) => {
+        const p = reducedM ? 1 : expoOut(Math.min(1, Math.max(0, (el - delay(i)) / dur(i))));
+        const m = b.s + (b.e - b.s) * p;
+        return `black ${b.s.toFixed(3)}% ${m.toFixed(3)}%, transparent ${m.toFixed(3)}% ${b.e.toFixed(3)}%`;
+      }).join(', ');
+      w.style.maskImage = w.style.webkitMaskImage = `linear-gradient(${dir}, ${stops})`;
+      v.style.transform = `scale(${(1.08 - .08 * (reducedM ? 1 : expoOut(Math.min(1, el / 1000)))).toFixed(4)})`;
+      if (el < total && !reducedM) { w._raf = requestAnimationFrame(step); return; }
+      w._raf = 0;
+      if (active !== me) return;
+      wraps.forEach((o, i) => {
+        if (i === me) { clearMask(o); o.style.zIndex = 1; o.querySelector('video').style.transform = ''; return; }
+        if (o._raf) { cancelAnimationFrame(o._raf); o._raf = 0; }
+        o.classList.remove('is-active'); o.style.opacity = 0; o.style.zIndex = 0; clearMask(o);
+        const ov = o.querySelector('video'); ov.pause(); ov.style.transform = '';
+      });
+      z = 10;
+    };
+    w._raf = requestAnimationFrame(step);
+    active = t;
+  }
+
+  cols.forEach((c, i) => c.addEventListener('mouseenter', () => { if (desktop.matches && oasis.classList.contains('is-end-revealed')) crossfadeTo(i); }));
+
+  // phones/tablets: each column plays its own film while on screen, and opens from its centre
+  // (their buildMobileExpand: inset(50% 50%) -> inset(0) between top 90% and top 40%)
+  const colVids = cols.map(c => c.querySelector('.cm__colvid video'));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target.querySelector('.cm__colvid video');
+    if (desktop.matches) return;
+    if (e.isIntersecting) { load(v); v.play().catch(() => {}); } else v.pause();
+  }), { threshold: .15 });
+  cols.forEach(c => io.observe(c));
+
+  const tick = () => {
+    if (!desktop.matches) {
+      const vh = innerHeight;
+      cols.forEach(c => {
+        const top = c.getBoundingClientRect().top / vh;
+        const t = reducedM ? 1 : Math.min(1, Math.max(0, (.9 - top) / .5));
+        const ins = ((1 - t) * 50).toFixed(2);
+        c.style.clipPath = `inset(${ins}% ${ins}% round ${t < 1 ? 10 : 8}px)`;
+      });
+    } else cols.forEach(c => { c.style.clipPath = ''; });
+    // desktop: start fetching the four films once the ocean is full screen
+    if (!loaded && desktop.matches && oasis.classList.contains('is-end-revealed')) { loaded = true; wraps.forEach(w => { const v = w.querySelector('video'); v.preload = 'auto'; load(v); }); }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}

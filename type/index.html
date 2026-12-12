@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type options | Diamond Talk</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/img/dt-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Syne:wght@600;700;800&family=Krona+One&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Geist+Mono:wght@400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Not linked from the site: a side-by-side of type directions on the real pieces, for Travis to pick. */
+  *{box-sizing:border-box;margin:0}
+  body{background:#000;color:#faf7f2;font-family:"Geist Mono",monospace;font-size:12px}
+  header{padding:28px 20px 10px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  header p{max-width:60ch;line-height:1.6;color:rgba(250,247,242,.7)}
+  .opt{position:relative;min-height:100vh;display:grid;grid-template-columns:1.25fr 1fr;border-top:1px solid rgba(250,247,242,.14)}
+  .opt .ph{position:relative;overflow:hidden}
+  .opt .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .opt .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,0) 55%)}
+  .opt .lock{position:absolute;left:24px;bottom:28px;right:24px;z-index:2}
+  .opt .side{padding:48px 36px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+  .tag{display:inline-flex;gap:10px;align-items:center;color:#d9b779;letter-spacing:.12em;text-transform:uppercase}
+  .tag b{font-weight:400;color:#faf7f2;opacity:.55}
+  .q{line-height:1.02}
+  .body{font-size:15px;line-height:1.6;color:rgba(250,247,242,.75);max-width:40ch}
+  .note{color:rgba(250,247,242,.55);line-height:1.6;max-width:46ch}
+  /* A: what is live now */
+  .a .h{font-family:Archivo;font-stretch:125%;font-weight:600;text-transform:uppercase}
+  .a .lock .h{font-size:clamp(40px,6vw,96px);line-height:.86}
+  .a .q{font-family:Archivo;font-stretch:125%;font-weight:600;text-transform:uppercase;font-size:clamp(24px,2.6vw,40px);line-height:.92}
+  .a .body{font-family:"Geist Mono";font-size:13px}
+  /* B: Syne */
+  .b .h{font-family:Syne;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+  .b .lock .h{font-size:clamp(44px,6.6vw,104px);line-height:.88}
+  .b .q{font-family:Syne;font-weight:700;font-size:clamp(26px,2.8vw,44px)}
+  .b .body{font-family:Inter}
+  /* C: Krona One, geometric and wide like the DT logo */
+  .c .h{font-family:"Krona One";text-transform:uppercase;letter-spacing:-.02em}
+  .c .lock .h{font-size:clamp(34px,5vw,82px);line-height:.95}
+  .c .q{font-family:"Krona One";text-transform:uppercase;font-size:clamp(20px,2.1vw,32px);line-height:1.1}
+  .c .body{font-family:Inter}
+  /* D: Bodoni Moda, high-contrast jeweler serif with a wide sans for labels */
+  .d .h{font-family:"Bodoni Moda";font-weight:600;letter-spacing:-.015em}
+  .d .lock .h{font-size:clamp(48px,7vw,116px);line-height:.9}
+  .d .lock .h i{font-weight:500}
+  .d .q{font-family:"Bodoni Moda";font-weight:500;font-style:italic;font-size:clamp(28px,3vw,48px)}
+  .d .lbl{font-family:Archivo;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+  .d .body{font-family:Inter}
+  @media (max-width:880px){.opt{grid-template-columns:1fr}.opt .ph{height:70vh}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">Diamond Talk <b>/ type options</b></span>
+  <p>Four type directions on the same pieces. A is what the site runs now. Pick one letter and the whole site switches over.</p>
+</header>
+
+<section class="opt a">
+  <div class="ph"><img src="/assets/img/wide/06-cuban-850-rose-c.jpg" alt=""><div class="lock"><p class="tag">A <b>/ live now</b></p><h2 class="h">850 Gram<br>Rose Cuban</h2></div></div>
+  <div class="side">
+    <p class="q">“ Where diamonds speak louder than words ”</p>
+    <p class="body">Rose gold Cuban links, 850 grams, mosaic set with VS1, EF color diamonds from end to end.</p>
+    <p class="note">Archivo Expanded + Geist Mono. Built as a free copy of Belooussoff's paid fonts. Clean and very wide, but it reads like an auto or architecture brand more than a jeweler.</p>
+  </div>
+</section>
+
+<section class="opt b">
+  <div class="ph"><img src="/assets/img/wide/12-mt5l-pendant-b.jpg" alt=""><div class="lock"><p class="tag">B <b>/ Syne</b></p><h2 class="h">MT5L<br>Pendant</h2></div></div>
+  <div class="side">
+    <p class="q">Where diamonds speak louder than words.</p>
+    <p class="body">Four inches of stacked letters, built in 5D, every stone a fancy shape.</p>
+    <p class="note">Syne ExtraBold + Inter. Fashion and streetwear energy, a little strange in the letter shapes. Closest to a Miami drop-culture brand.</p>
+  </div>
+</section>
+
+<section class="opt c">
+  <div class="ph"><img src="/assets/img/wide/14-skydweller-c.jpg" alt=""><div class="lock"><p class="tag">C <b>/ Krona One</b></p><h2 class="h">Sky-<br>Dweller</h2></div></div>
+  <div class="side">
+    <p class="q">Where diamonds speak louder than words</p>
+    <p class="body">Rose gold on a Jubilee bracelet with a blue dial, sourced by Diamond Talk.</p>
+    <p class="note">Krona One + Inter. Wide and geometric, built from the same shapes as the DT logo, so the name and the logo look like one family.</p>
+  </div>
+</section>
+
+<section class="opt d">
+  <div class="ph"><img src="/assets/img/wide/16-hearts-pairs-c.jpg" alt=""><div class="lock"><p class="tag">D <b>/ Bodoni Moda</b></p><h2 class="h">Hearts <i>&amp;</i><br>Pears</h2></div></div>
+  <div class="side">
+    <p class="lbl">One of one, for the hometeam</p>
+    <p class="q">Where diamonds speak louder than words.</p>
+    <p class="body">Heart and pear cuts, champagne beside white, set in rose gold.</p>
+    <p class="note">Bodoni Moda + Archivo labels. High-contrast fine-jewelry serif, the "radiant" option: reads like Cartier or Tiffany, less like the streets.</p>
+  </div>
+</section>
+</body>
+</html>
