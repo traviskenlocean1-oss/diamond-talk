@@ -1,13 +1,10 @@
 /* Showroom — collection-belooussoff.com home.js timelines (GSAP + ScrollTrigger), same durations/eases.
-   No loader (site rule): the hero lockup plays on load. Lenis drives the scroll like the home page. */
+   No loader (site rule): the hero lockup plays on load. Lenis + nav + colmenu come from bel.js. */
 (() => {
-  // roll links in the shared nav/footer (same split as home.js)
-  document.querySelectorAll('[data-roll]').forEach(a => {
-    const txt = a.textContent.trim(); a.setAttribute('aria-label', txt); a.textContent = '';
-    const words = document.createElement('span'); words.className = 'app-link__words'; words.setAttribute('aria-hidden', 'true');
-    for (const k of [1, 2]) { const row = document.createElement('span'); row.className = `app-link__row app-link__row--${k}`; [...txt].forEach((ch, i) => { const s = document.createElement('span'); s.className = 'app-link__c'; s.style.setProperty('--i', i); s.textContent = ch; row.append(s); }); words.append(row); }
-    a.append(words);
-  });
+  const heroVid = document.querySelector('#hero video');
+  const setHero = () => { const s = pickSrc(heroVid); if (heroVid.getAttribute('src') !== s) { heroVid.src = s; heroVid.play().catch(() => {}); } };
+  setHero();
+  addEventListener('resize', setHero);
 
   // a name never runs past the card: shrink the title until it fits beside yr/ex
   const fitTitles = () => document.querySelectorAll('.card .title').forEach(t => {
@@ -17,13 +14,8 @@
     if (w > room) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * room / w).toFixed(1) + 'px';
   });
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap) { fitTitles(); return; }
-  gsap.registerPlugin(ScrollTrigger);
-
-  const lenis = new Lenis({ lerp: .1, smoothWheel: true });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(t => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
+  if (!window.__lenis) { fitTitles(); return; }
+  const lenis = window.__lenis;
   document.querySelectorAll('a[href="#contact"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); lenis.scrollTo('#contact'); }));
 
   /* ---------- hero lockup: kicker, then letters ---------- */
@@ -48,7 +40,7 @@
     .to('#quote .jheading', { opacity: 1, duration: .8, ease: 'power2.out' }, '-=.35')
     .to({}, { duration: .5 });
 
-  /* ---------- cards: entry parallax, name in random letter order, the reel over the sandwich ---------- */
+  /* ---------- cards: entry parallax, name in random letter order, then the film takes the card ---------- */
   fitTitles();
   document.querySelectorAll('.card').forEach(card => {
     const title = card.querySelector('.title');
@@ -56,7 +48,7 @@
     title.innerHTML = [...title.textContent].map(c => `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
     const letters = [...title.querySelectorAll('span')].sort(() => Math.random() - .5);
 
-    gsap.fromTo(card.querySelectorAll('.bg, .fg'), { yPercent: 10 }, {
+    gsap.fromTo(card.querySelector('.bg'), { yPercent: 10 }, {
       yPercent: 0, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'top top', scrub: true }
     });
     gsap.to(card.querySelector('.heading'), { y: '9vh', ease: 'none', scrollTrigger: { trigger: card, start: 'top top', end: '+=90%', scrub: true } });
@@ -69,34 +61,12 @@
     const vid = card.querySelector('.carvid');
     let timer;
     const launch = () => {
-      if (!vid.src) vid.src = vid.dataset.src;
+      const s = pickSrc(vid);
+      if (vid.getAttribute('src') !== s) vid.src = s;
       timer = setTimeout(() => { vid.play().catch(() => {}); vid.classList.add('on'); }, 1500);
     };
     const stop = () => { clearTimeout(timer); vid.classList.remove('on'); setTimeout(() => { try { vid.pause(); } catch (e) {} }, 1100); };
     ScrollTrigger.create({ trigger: card, start: 'top 30%', end: 'bottom 30%', onEnter: launch, onEnterBack: launch, onLeave: stop, onLeaveBack: stop });
-  });
-
-  /* ---------- collection heading + tiles ---------- */
-  gsap.to('#collection .chead .mask > span', { y: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '#collection', start: 'top 88%' } });
-  gsap.from('#collection .tile', { y: 160, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, scrollTrigger: { trigger: '#collection', start: 'top 60%' } });
-
-  const track = document.querySelector('#collection .track');
-  const tiles = gsap.utils.toArray('#collection .tile');
-  const dist = () => track.scrollWidth - innerWidth + 40;
-  gsap.to(track, {
-    x: () => -dist(), ease: 'none',
-    scrollTrigger: {
-      trigger: '#collection .cwrap', start: 'top top', end: () => '+=' + dist(),
-      pin: '#collection', scrub: .5, invalidateOnRefresh: true, refreshPriority: 2,
-      onUpdate() {
-        const vw = innerWidth;
-        tiles.forEach(t => {
-          const r = t.getBoundingClientRect(), c = (r.left + r.width / 2 - vw / 2) / vw;
-          gsap.set(t, { scale: 1 - Math.min(.09, Math.abs(c) * .16), transformOrigin: '50% 100%' });
-          gsap.set(t.querySelector('img'), { x: c * -40 });
-        });
-      }
-    }
   });
 
   ScrollTrigger.sort();
