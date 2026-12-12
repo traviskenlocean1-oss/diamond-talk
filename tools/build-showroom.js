@@ -1,5 +1,6 @@
 // node tools/build-showroom.js -> showroom/index.html
-// Structure = collection-belooussoff.com home: full-screen hero film + lockup, pinned quote panel,
+// Structure = collection-belooussoff.com home: full-screen hero (here a wall of five 9:16 reels shown at their
+// own size, sharp and whole, instead of one reel blown up and cropped) + lockup, pinned quote panel,
 // then one full-screen card per piece (photo, name, then the film takes the whole card) that opens
 // the piece page. Piece data: tools/pieces-data.js.
 const fs = require('fs'), path = require('path');
@@ -38,7 +39,9 @@ ${header}
 <main class="sr">
   <div id="stage">
     <section id="hero" aria-label="Diamond Talk showroom">
-      <video data-wide="/assets/video/wide/11-championship-ring.mp4" data-tall="/assets/video/11-championship-ring.mp4" poster="/assets/img/wide/11-championship-ring-c.jpg" muted loop playsinline autoplay aria-hidden="true"></video>
+      <div class="wall" aria-hidden="true">${['10-sculpture-ring', '06-cuban-850-rose', '12-mt5l-pendant', '14-skydweller', '01-mlb-emerald'].map((id, i) => `
+        <div class="wall__col${i === 2 ? ' wall__col--c' : ''}"><video data-src="/assets/video/${id}.mp4" poster="/assets/img/pieces/${id}.jpg" muted loop playsinline></video></div>`).join('')}
+      </div>
       <div class="lockup">
         <p class="kicker"><span class="mask"><span>Showroom</span></span></p>
         <h1 aria-label="Diamond Talk">${[...'DIAMOND TALK'].map(c => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</h1>

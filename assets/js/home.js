@@ -35,7 +35,8 @@ const N = 84, CW = 112, CH = CW * 4 / 3;
 // ---------- story timeline ----------
 const C0 = 8.69, STEP = 1.293, ITEMS = 7;
 const STOPS = [[0, 'scatter'], [.36, 'scatter'], [1.08, 'cyl'], [2.15, 'cyl'], [2.5, 'wide'], [3.6, 'wall'], [6.47, 'wall'], [7.18, 'ribbon'], [7.9, 'cat0']];
-for (let k = 1; k < ITEMS; k++) STOPS.push([C0 + STEP * k + .05, 'cat' + (k - 1)], [C0 + STEP * k + .45, 'cat' + k]);
+// morph between categories over .6 of a screen (was .4: cards crossed too fast and read as a jump, Travis 12-12)
+for (let k = 1; k < ITEMS; k++) STOPS.push([C0 + STEP * k + .02, 'cat' + (k - 1)], [C0 + STEP * k + .62, 'cat' + k]);
 const STORY_END = C0 + STEP * ITEMS, RIDE = [STORY_END + .15, STORY_END + 2.55];
 STOPS.push([STORY_END + .05, 'cat6'], [STORY_END + .7, 'deck']);
 
@@ -183,7 +184,7 @@ const CATF = [
   (i, c, t, P, k) => { const PH = box.cards.h; // reveal: one big card, the rest tucked behind it
     const o = S(), s = (PH * .93) / CH; if (i >= 3) return hide(F.scatter(i, c, t, P));
     o.x = box.cards.x + i * 6; o.y = -i * 6 - PH * .02; o.z = -i * 30; o.s = s; o.o = i === 0 ? 1 : .0;
-    o.tex = catTex(k, Math.floor(t / 3) % CATS[k].length); o.clip = 2; return o;
+    const ph = t / 3, j = Math.floor(ph); o.tex = catTex(k, j); o.nx = catTex(k, j + 1); o.nm = inOut((ph - j - .75) / .25); o.clip = 2; return o; // crossfade, no hard swap
   },
   (i, c, t, P, k) => { const PH = box.cards.h; // trail: cards chasing along an S path
     const o = S(), M = 16; if (i >= M) return hide(F.scatter(i, c, t, P));
@@ -294,7 +295,9 @@ function frame(now) {
     m.rotation.set(lerpAng(A.rx, B.rx, u), lerpAng(A.ry, B.ry, u), lerpAng(A.rz, B.rz, u));
     const s = lerp(A.s, B.s, u); m.scale.set(s, s, 1);
     const U = m.material.uniforms;
-    U.mapA.value = textures[A.tex]; U.mapB.value = textures[B.tex]; U.mixAB.value = A.tex === B.tex ? 0 : clamp((u - .35) / .3);
+    U.mapA.value = textures[A.tex];
+    if (!st.u && A.nx !== undefined) { U.mapB.value = textures[A.nx]; U.mixAB.value = A.nm; }
+    else { U.mapB.value = textures[B.tex]; U.mixAB.value = A.tex === B.tex ? 0 : clamp((u - .3) / .4); }
     U.opacity.value = lerp(A.o, B.o, u) * sceneFade;
     const ck = u < .5 ? A.clip : B.clip, cb = ck === 1 ? box.wall.clip : ck === 2 ? box.cards.clip : null;
     if (cb) U.clip.value.set(cb[0], cb[1], cb[2], cb[3]); else U.clip.value.set(-1e6, -1e6, 1e6, 1e6);

@@ -15,7 +15,9 @@ if (root) {
   const end = root.querySelector('.oasis__end');
   const endIn = root.querySelector('.oasis__end-in');
 
-  const MAX_BLUR = 24, RADIUS = 16, SPAN = 3; // data-blur="24" data-radius="16" data-span="300"
+  // Serein blurs the mask edge (data-blur="24"); on an Iris Xe laptop that full-screen blur dropped frames
+  // (worst 184 ms vs 17 ms without, measured 12-12), so the edge stays sharp. The clip is all keyframes (-g 1) so every seek is instant.
+  const MAX_BLUR = 0, RADIUS = 16, SPAN = 3;
   let vw = 0, vh = 0, cover = 1, pre = 0, tail = 0, dur = 0, cur = 0, lastScale = null, lastBlur = null, lastP = -1;
 
   function measure() {

@@ -1,21 +1,22 @@
 /* Diamond Talk brand layer, loaded after each page's cloned CSS.
-   Type = collection-belooussoff.com's system (base.css, pulled 2026-12-12):
-     --display  condor-extended 600-900, uppercase, line-height .8   (their declared fallback: Archivo at font-stretch 125%)
-     --grotesk  area-normal 900 uppercase 12px + .032em text-stroke  (fallback: Archivo)
-     --grotesk-ext area-extended                                       (fallback: Archivo 125%)
-     --mono     Geist Mono 400 12px for running text
-   Condor + Area are Adobe Fonts; with an Adobe Fonts kit, put their names first in these stacks.
-   Colour = black (Travis 12-12) with Belooussoff's cream #faf7f2 as the light. */
+   Type (Travis left the pick to Claude, 12-12; options compared at /type/):
+     --display / --grotesk-ext  Krona One: wide and geometric, drawn from the same shapes as the DT logo
+     --grotesk                  Inter 400-800: labels, buttons, running text
+     --mono                     Geist Mono: small details and metadata
+   Krona One ships one weight; font-synthesis is off so the 600/900 weights the cloned CSS asks
+   for never get faked bold, and font-stretch is ignored (Krona is wide on its own).
+   Colour = black with Belooussoff's cream #faf7f2 as the light and champagne gold as the accent. */
 :root{
-  --display:"condor-extended","Archivo",Impact,sans-serif;
-  --grotesk:"area-normal","Archivo",Inter,sans-serif;
-  --grotesk-ext:"area-extended","Archivo",Inter,sans-serif;
+  --display:"Krona One","Archivo",Impact,sans-serif;
+  --grotesk:"Inter","Archivo",system-ui,sans-serif;
+  --grotesk-ext:"Krona One","Archivo",Inter,sans-serif;
   --mono:"Geist Mono",ui-monospace,Menlo,monospace;
   --font-sans:var(--mono);--font-word:var(--display);
   --cream:#faf7f2;--ink:#242424;
   --bg:#000;--fg:var(--cream);--glass:rgba(18,18,18,.55);--hairline:rgba(250,247,242,.14);--on-fg:#000;--scrim:rgba(255,255,255,.18);
   --inverse-bg:#0d0d0d;--inverse-fg:var(--cream);--inverse-muted:#8d8a85;
 }
+html{font-synthesis:none}
 body{font-family:var(--mono);font-weight:400;font-size:.8125rem;line-height:1.35;letter-spacing:-.005em}
 
 /* display headlines (Belooussoff #hero h1 / .t-display) */
@@ -49,3 +50,12 @@ body{font-family:var(--mono);font-weight:400;font-size:.8125rem;line-height:1.35
 /* blend layers need the light colour on a black page */
 .shortcut{color:var(--cream)}
 .start{--on-media:var(--cream)}
+
+/* Krona One: letterspacing a hair tighter, no fake stroke weight on headings */
+.t-display,.t-heading,.hero__title,.library__title,.categories__body,.shortcut__title,.start__title,.d-display,.logo-wordmark,.app-footer__line,.app-footer__wordmark text{letter-spacing:-.025em;-webkit-text-stroke:0}
+.t-cta,.app-nav__link,.app-nav__sign-in,.app-nav__col,.app-button--s,.app-button--m,.app-button--l,.app-footer__link,.d-cta{font-weight:800;-webkit-text-stroke:0;letter-spacing:.01em}
+/* Krona One runs ~8% wider than Archivo: sizes re-fit from measured overflow */
+.hero__title{font-size:4.2rem}.hero__title-group-2{white-space:nowrap}
+.start__title{font-size:4rem}
+@media (width<=1024px){.hero__title{font-size:3.3rem}.start__title{font-size:3.2rem}}
+@media (width<=640px){.hero__title{font-size:2.3rem}.start__title{font-size:2.1rem}.app-footer__line{font-size:1.3rem}}

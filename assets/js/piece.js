@@ -110,7 +110,8 @@
   }, { passive: true });
 
   /* ---------- detail title, story lede + blocks ---------- */
-  document.querySelectorAll('#f-gal .mask > span').forEach(el => gsap.to(el, { y: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '#f-gal', start: 'top 55%' } }));
+  gsap.from('.spec-card', { y: 40, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.specs', start: 'top 85%' } });
+  gsap.from('.other-card', { y: 50, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.others', start: 'top 75%' } });
   document.querySelectorAll('#f-recit .lede .mask > span').forEach(el => gsap.to(el, { y: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '#f-recit', start: 'top 62%' } }));
   document.querySelectorAll('#f-recit .intro, #f-recit .blk').forEach(b => gsap.from(b, { y: 50, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 82%' } }));
 

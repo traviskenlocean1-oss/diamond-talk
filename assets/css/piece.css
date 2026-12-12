@@ -4,7 +4,7 @@
    Their ink is a dark grey; ours is the site black. Light sections keep their cream. */
 body.piece { background: var(--night); }
 .piece ::selection { background: var(--cream); color: var(--ink); }
-.piece .t-heading { font-family: var(--grotesk-ext); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -.002em; line-height: .92; -webkit-text-stroke: .045em currentColor; }
+.piece .t-heading { font-family: var(--grotesk-ext); font-weight: 400; text-transform: uppercase; letter-spacing: -.025em; line-height: .98; }
 
 /* ============ STICKY STACK ============ */
 .piece main { position: relative; }
@@ -129,7 +129,7 @@ body.piece { background: var(--night); }
 #f-next .row { position: absolute; left: 0; right: 0; top: 28%; transform: translateY(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .55rem; padding: 0 var(--gutter); text-align: center; }
 #f-next .kick { opacity: .75; letter-spacing: .08em; }
 #f-next .yr { opacity: .75; }
-#f-next .nm { font-size: clamp(38px, 7.9vw, 118px); white-space: nowrap; font-weight: 600; line-height: .9; margin: 0; }
+#f-next .nm { font-size: clamp(34px, 6.6vw, 112px); white-space: nowrap; font-weight: 600; line-height: .9; margin: 0; }
 @media (max-width: 760px) { #f-next .nm { font-size: clamp(30px, 10vw, 90px); white-space: normal; } }
 
 .f-pied { position: relative; z-index: 11; background: var(--night); }
@@ -162,4 +162,54 @@ body.piece { background: var(--night); }
   #f-hero h1 span, .mask > span, .photo .annot .k, .photo .annot .v, .photo .frame img { transform: none; }
   .photo .leader, .photo .tick { display: none; }
   #f-outro { min-height: auto; }
+}
+
+/* ============ SPEC CARDS (80k.ch details-section: 2fr 1fr 1fr, 1px seams, radius 10) ============ */
+.specs { position: relative; background: var(--night); padding: 8px; }
+.spec-cards { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; }
+.spec-card { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; align-content: start; min-height: 340px; padding: 16px 16px 24px; border-radius: 10px; background: #111110; color: var(--cream); border: 1px solid rgba(255,255,255,.08); }
+.spec-card:first-child { background: linear-gradient(160deg, #1a1712, #0f0e0c); }
+.spec-card > * { grid-column: 1 / -1; }
+.spec-card > .spec-num { grid-column: 1; margin-bottom: 32px; font-family: var(--mono); font-size: 14px; color: #8a8782; }
+.spec-card > .spec-icon { grid-column: 2; grid-row: 1; width: 22px; height: 22px; fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.spec-lead { font-family: var(--grotesk); font-size: 17px; line-height: 1.3; letter-spacing: -.02em; color: #a19d96; margin: 0 0 24px; max-width: 38ch; }
+.spec-lead strong { font-weight: 600; color: #fff; }
+.spec-card dl { margin: 0; align-self: end; }
+.spec-card dl > div { display: flex; justify-content: space-between; gap: 1.5rem; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.1); font-family: var(--grotesk); font-size: 14px; }
+.spec-card dt { color: #8f8b84; }
+.spec-card dd { margin: 0; color: #fff; text-align: right; }
+.spec-card ul { align-self: end; margin: 0; padding-left: 16px; font-family: var(--grotesk); font-size: 14px; line-height: 1.75; color: #b9b4ac; }
+.spec-card ul b { color: #fff; font-weight: 600; }
+.spec-small { align-self: end; margin: 0 0 1.2rem; max-width: 300px; font-family: var(--grotesk); font-size: 14px; line-height: 1.6; color: #a19d96; }
+.spec-btn { align-self: end; justify-self: start; color: var(--gold); }
+@media (max-width: 1100px) { .spec-cards { grid-template-columns: 1fr 1fr; } .spec-card:first-child { grid-column: 1 / -1; } }
+@media (max-width: 767px) { .spec-cards { grid-template-columns: 1fr; } .spec-card { min-height: 0; } .spec-card > .spec-num { margin-bottom: 24px; } }
+
+/* ============ MORE PIECES (80k.ch others-section) ============ */
+.others { position: relative; background: var(--night); padding: 80px var(--gutter); border-top: 1px solid rgba(255,255,255,.08); }
+.others .section-top { display: flex; justify-content: space-between; color: rgba(250,247,242,.6); letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
+.others-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin: 40px 0; }
+.others-heading h2 { font-size: clamp(34px, 3.6vw, 56px); margin: 0; }
+.others-heading .t-cta { color: var(--gold); }
+.other-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.other-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: linear-gradient(180deg, #161512, #0e0d0c); }
+.other-photo { aspect-ratio: 16 / 10; overflow: hidden; background: #1a1a1a; }
+.other-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.16,1,.3,1); }
+.other-card:hover .other-photo img { transform: scale(1.04); }
+.other-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.other-body h3 { font-family: var(--grotesk-ext); font-stretch: 125%; font-weight: 600; text-transform: uppercase; font-size: 20px; letter-spacing: -.01em; margin: 0 0 8px; }
+.other-body .card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.other-sub { color: rgba(250,247,242,.6); margin: 0 0 20px; }
+.other-body dl { margin: 0 0 24px; display: grid; gap: 16px; }
+.other-body dl div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.other-body dd { margin: 0; font-family: var(--grotesk); font-size: 18px; letter-spacing: -.02em; }
+.other-body dt { font-family: var(--mono); font-size: 12px; color: #8f8b84; }
+.other-go { margin-top: auto; color: var(--gold); }
+@media (max-width: 1100px) { .other-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767px) {
+  .others { padding: 40px var(--gutter); }
+  .others-heading { flex-direction: column; align-items: flex-start; margin: 24px 0; }
+  .other-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); gap: 16px; scrollbar-width: none; }
+  .other-grid::-webkit-scrollbar { display: none; }
+  .other-card { flex: 0 0 82%; scroll-snap-align: start; }
 }

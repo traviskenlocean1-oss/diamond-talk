@@ -6,7 +6,7 @@ const CAT = { chains: 'Chains', pendants: 'Pendants', bracelets: 'Bracelets', ri
 // still used as poster / card background (a, b or c from tools/make-wide.js)
 const P = (o) => ({ poster: 'b', ...o, slug: o.id.replace(/^\d\d-/, '') });
 
-const PIECES = [
+const PIECES_RAW = [
   P({ id: '13-daydate-black', cat: 'watches', name: 'Day-Date 40', type: 'Yellow gold Presidential, black stick dial', ex: 'Rolex',
     sur: 'Rolex Day-Date, yellow gold', side: ['Watches', 'Black dial'], bot: ['President bracelet', 'Sourced by Diamond Talk'],
     notes: [['Dial', 'Black stick dial. The cleanest face Rolex makes, nothing on it that does not need to be there.'],
@@ -199,6 +199,12 @@ const PIECES = [
                ['Yours', ['A team, a year, a win. Send it and we will build the ring around it.']]],
     quest: 'Every win deserves a ring.', questEm: 'What did you win?' }),
 ];
+
+// Showroom order (Travis 12-12): the known names first, Lamar Jackson on top.
+const ORDER = ['03-lamar-gq', '02-yak-did', '01-mlb-emerald', '04-cuban-1100', '05-cuban-850-bussdown', '15-rm011', '06-cuban-850-rose', '12-mt5l-pendant',
+  '10-sculpture-ring', '11-championship-ring', '09-mosaic-bracelets', '08-og-pave-bracelet', '07-tennis', '16-hearts-pairs', '13-daydate-black', '14-skydweller'];
+const PIECES = ORDER.map(id => PIECES_RAW.find(p => p.id === id));
+if (PIECES.some(p => !p) || PIECES.length !== PIECES_RAW.length) throw new Error('ORDER out of sync with PIECES_RAW');
 
 // annotation layout, copied from the three Belooussoff photo sections
 const NOTE_LAYOUT = [

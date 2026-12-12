@@ -1,17 +1,23 @@
 /* Showroom — collection-belooussoff.com home.js timelines (GSAP + ScrollTrigger), same durations/eases.
    No loader (site rule): the hero lockup plays on load. Lenis + nav + colmenu come from bel.js. */
 (() => {
-  const heroVid = document.querySelector('#hero video');
-  const setHero = () => { const s = pickSrc(heroVid); if (heroVid.getAttribute('src') !== s) { heroVid.src = s; heroVid.play().catch(() => {}); } };
+  // hero wall: load the reels that are on screen (just the centre one on a phone), fade in from the middle out
+  const cols = [...document.querySelectorAll('#hero .wall__col')];
+  const setHero = () => cols.forEach((c, i) => {
+    if (getComputedStyle(c).display === 'none') return;
+    const v = c.querySelector('video');
+    if (!v.getAttribute('src')) { v.src = v.dataset.src; v.play().catch(() => {}); setTimeout(() => c.classList.add('on'), 150 + Math.abs(i - 2) * 220); }
+  });
   setHero();
   addEventListener('resize', setHero);
 
   // a name never runs past the card: shrink the title until it fits beside yr/ex
   const fitTitles = () => document.querySelectorAll('.card .title').forEach(t => {
     t.style.fontSize = '';
-    const room = t.closest('.heading').clientWidth - (innerWidth > 880 ? 2 * (184 + innerWidth * .033) : 24);
-    const w = t.scrollWidth;
-    if (w > room) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * room / w).toFixed(1) + 'px';
+    const room = innerWidth > 880 ? t.closest('.heading').clientWidth - 2 * (184 + innerWidth * .033) : t.clientWidth;
+    // glyph widths don't scale perfectly linearly (rounding per inline-block letter), so re-check
+    for (let i = 0, w; i < 4 && (w = Math.max(t.scrollWidth, t.getBoundingClientRect().width)) > room; i++)
+      t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * room / w * .985).toFixed(1) + 'px';
   });
 
   if (!window.__lenis) { fitTitles(); return; }

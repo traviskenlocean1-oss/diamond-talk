@@ -1,8 +1,9 @@
 // node tools/build-pieces.js -> showroom/<slug>/index.html, one page per piece.
 // Structure = collection-belooussoff.com car page (references/src/bel-mylord/rendered.html):
-// #f-hero film + lockup bottom-left + metas -> three annotated full-screen photos (leader line)
-// -> #f-gal "the detail" -> #f-recit story with chapter index -> #f-outro parallax statement
-// -> #f-acq order form -> #f-next next piece. Sections stack (sticky) like theirs.
+// #f-hero film + lockup bottom-left + metas -> 80k.ch spec cards (references/src/80k-detail: specifications /
+// equipment / history, here specs / details / ordering) -> one annotated full-screen photo (leader line) ->
+// #f-recit story with chapter index -> #f-outro parallax statement -> #f-acq order form -> 80k "More exceptions"
+// cards (other pieces, so the page is not the same pictures over and over) -> #f-next next piece.
 const fs = require('fs'), path = require('path');
 const { ROOT, BASE, DM, esc, roll, header, footer, colmenu, head, scripts } = require('./site-parts');
 const { CAT, PIECES, NOTE_LAYOUT } = require('./pieces-data');
@@ -14,17 +15,39 @@ const letters = s => s.split(' ').map(w => `<span class="w">${[...w].map(c => `<
 PIECES.forEach((p, n) => {
   const next = PIECES[(n + 1) % PIECES.length];
   const abc = ['a', 'b', 'c'];
-  const notes = p.notes.map(([k, v], i) => { const L = NOTE_LAYOUT[i]; return `
-	<section class="sec dark photo${L.style.startsWith('right') ? ' r' : ''}" data-photo data-target="${L.target}">
-		<div class="frame"><picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/tall/${p.id}-${abc[i]}.jpg"><img src="/assets/img/wide/${p.id}-${abc[i]}.jpg" alt="${esc(p.name)}, ${esc(k.toLowerCase())}" loading="lazy"></picture></div>
+  // one annotated photo, on a different moment than the poster the outro uses
+  const still = abc.find(x => x !== p.poster);
+  const [k0, v0] = p.notes[0], L = NOTE_LAYOUT[0];
+  const photo = `
+	<section class="sec dark photo" data-photo data-target="${L.target}">
+		<div class="frame"><picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/tall/${p.id}-${still}.jpg"><img src="/assets/img/wide/${p.id}-${still}.jpg" alt="${esc(p.name)}, ${esc(k0.toLowerCase())}" loading="lazy"></picture></div>
 		<svg class="leader" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/></svg>
 		<span class="tick"></span>
 		<div class="annot" style="${L.style}">
-			<h2 class="k">${esc(k)}</h2>
-			<p class="v">${esc(v)}</p>
-			<span class="dot"${L.dot ? ` style="${L.dot}"` : ''}></span>
+			<h2 class="k">${esc(k0)}</h2>
+			<p class="v">${esc(v0)}</p>
+			<span class="dot"></span>
 		</div>
-	</section>`; }).join('');
+	</section>`;
+  const specRows = [['Category', CAT[p.cat]], ['Piece', p.sur], ['Build', p.bot[0]], ['Signature', p.bot[1]], ['Finish', p.ex], ['Made in', 'Miami, Florida']].filter(([, d], i, all) => all.findIndex(([, x]) => x === d) === i);
+  const icon = d => `<svg class="spec-icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const specs = `
+	<section class="specs" id="details" aria-label="The piece">
+		<div class="spec-cards">
+			<article class="spec-card"><span class="spec-num">01</span>${icon('<path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18M9 3l3 5 3-5M12 8v13"/>')}
+				<p class="spec-lead"><strong>Specifications.</strong> ${esc(p.type)}.</p>
+				<dl>${specRows.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></article>
+			<article class="spec-card"><span class="spec-num">02</span>${icon('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>')}
+				<p class="spec-lead"><strong>Up close.</strong> What to look at when it is in your hand.</p>
+				<ul>${p.notes.map(([t, d]) => `<li><b>${esc(t)}.</b> ${esc(d.split('. ')[0].replace(/\.$/, ''))}.</li>`).join('')}</ul></article>
+			<article class="spec-card"><span class="spec-num">03</span>${icon('<path d="M4 5h16v11H8l-4 4z"/>')}
+				<p class="spec-lead"><strong>Ordering.</strong> Built to order in Miami.</p>
+				<p class="spec-small">Price and timing depend on the stones, the gold and the size. DM @diamondtalkonly with this piece, your size and your budget, and you get a straight answer.</p>
+				<a class="spec-btn t-cta" href="#f-acq">${roll('+ Order yours +')}</a></article>
+		</div>
+	</section>`;
+  // 80k "More exceptions": same category first, then the best known pieces
+  const more = [...PIECES.filter(q => q.cat === p.cat && q !== p), ...PIECES.filter(q => q.cat !== p.cat)].slice(0, 3);
 
   const chapters = p.chapters.map(([h]) => [h, slugify(h)]);
   const ld = { '@context': 'https://schema.org', '@type': 'Product', name: `${p.name} by Diamond Talk`, description: p.intro,
@@ -54,14 +77,8 @@ ${header}
 		</div>
 		<button class="f-down" type="button" aria-label="Scroll to the piece"><svg viewBox="0 0 16 30" aria-hidden="true" focusable="false"><path d="M8 0v28M1 21l7 7 7-7"></path></svg></button>
 	</section>
-${notes}
-	<!-- THE DETAIL -->
-	<section class="sec light" id="f-gal">
-		<h2 class="gtitle t-heading"><span class="mask"><span>The detail</span></span></h2>
-		<div class="row">${p.gal.map((c, i) => `
-			<figure><div class="imgw"><img src="/assets/img/detail/${p.id}-${i + 1}.jpg" alt="${esc(p.name)}, ${esc(c.toLowerCase())}" loading="lazy"></div><figcaption>${esc(c)}</figcaption></figure>`).join('')}
-		</div>
-	</section>
+${specs}
+${photo}
 	<!-- STORY -->
 	<section id="f-recit">
 		<div class="wrap">
@@ -121,6 +138,22 @@ ${notes}
 				<button type="submit" class="acq-submit t-cta">${roll('+ Write my DM +')}</button>
 				<p class="acq-note t-mono" id="acq-note" aria-live="polite"></p>
 			</form>
+		</div>
+	</section>
+	<!-- MORE PIECES (80k others-section) -->
+	<section class="others" aria-labelledby="others-title">
+		<div class="section-top t-mono"><span>More from the showroom</span><span>Diamond Talk · Miami</span></div>
+		<div class="others-heading"><h2 id="others-title" class="t-heading">More pieces.</h2><a class="t-cta" href="/showroom/">${roll('+ The whole showroom +')}</a></div>
+		<div class="other-grid">${more.map(q => `
+			<article class="other-card">
+				<div class="other-photo"><img src="/assets/img/wide/${q.id}-${q.poster}.jpg" alt="${esc(q.name)} by Diamond Talk" loading="lazy"></div>
+				<div class="other-body">
+					<h3><a class="card-link" href="/showroom/${q.slug}/">${esc(q.name)}</a></h3>
+					<p class="other-sub t-mono">${esc(q.type)}</p>
+					<dl><div><dd>${CAT[q.cat]}</dd><dt>Category</dt></div><div><dd>${esc(q.bot[0])}</dd><dt>Build</dt></div><div><dd>${esc(q.ex)}</dd><dt>Finish</dt></div></dl>
+					<span class="other-go t-cta">See the piece →</span>
+				</div>
+			</article>`).join('')}
 		</div>
 	</section>
 	<!-- NEXT PIECE -->

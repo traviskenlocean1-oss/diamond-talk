@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .categories__rows{position:relative}
 .categories__items{flex-direction:column;gap:.1em;display:flex}
 .categories__item{white-space:nowrap;transition:opacity .6s var(--ease)}
-.categories__name{display:block}
+.categories__name{display:block;transition:transform .7s var(--ease)}
 .categories__name .reveal-line-mask{clip-path:inset(0 -100vw -.2em -.15em)}
 .categories__pick{color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;background:0 0;border:0;padding:0;display:block}
 .categories__letter{display:inline-block;transition:transform .7s var(--ease)}
