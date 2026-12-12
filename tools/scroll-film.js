@@ -9,6 +9,7 @@ const out = path.join(__dirname, '..', 'references', 'film', tag);
   const p = await b.newPage({ viewport: { width: +w, height: +h } });
   await p.goto(url, { waitUntil: 'networkidle', timeout: 90000 }).catch(() => {}); await p.waitForTimeout(7000);
   await p.locator('button').filter({ hasText: /^(reject|decline)/i }).first().click({ timeout: 2000 }).catch(() => {});
+  if (process.env.PRE) { await p.evaluate(process.env.PRE).catch(e => console.log('PRE failed', e.message)); await p.waitForTimeout(1500); }
   const files = [];
   for (let i = 0; i < +count; i++) {
     const y = i * +step; let at = 0;
