@@ -15,8 +15,9 @@ const letters = s => s.split(' ').map(w => `<span class="w">${[...w].map(c => `<
 PIECES.forEach((p, n) => {
   const next = PIECES[(n + 1) % PIECES.length];
   const abc = ['a', 'b', 'c'];
-  // one annotated photo, on a different moment than the poster the outro uses
-  const still = abc.find(x => x !== p.poster);
+  // three different moments per page: hero = poster, annotated photo = rest[0], outro = rest[1]
+  const rest = abc.filter(x => x !== p.poster), still = rest[0], outro = rest[1];
+  const alt = q => abc.filter(x => x !== q.poster)[1]; // other-card frame, never the showroom card's poster
   const [k0, v0] = p.notes[0], L = NOTE_LAYOUT[0];
   const photo = `
 	<section class="sec dark photo" data-photo data-target="${L.target}">
@@ -102,7 +103,7 @@ ${photo}
 	<!-- OUTRO PARALLAX -->
 	<section id="f-outro">
 		<div class="stage">
-			<picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/tall/${p.id}-${p.poster}.jpg"><img src="/assets/img/wide/${p.id}-${p.poster}.jpg" alt="${esc(p.name)} by Diamond Talk" loading="lazy"></picture>
+			<picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/tall/${p.id}-${outro}.jpg"><img src="/assets/img/wide/${p.id}-${outro}.jpg" alt="${esc(p.name)} by Diamond Talk" loading="lazy"></picture>
 			<div class="layers">
 				<h2 class="quest t-heading">${esc(p.quest)} <em>${esc(p.questEm)}</em></h2>
 				<h2 class="dossier t-heading">Every piece starts in the DMs. <em>Send yours.</em></h2>
@@ -146,7 +147,7 @@ ${photo}
 		<div class="others-heading"><h2 id="others-title" class="t-heading">More pieces.</h2><a class="t-cta" href="/showroom/">${roll('+ The whole showroom +')}</a></div>
 		<div class="other-grid">${more.map(q => `
 			<article class="other-card">
-				<div class="other-photo"><img src="/assets/img/wide/${q.id}-${q.poster}.jpg" alt="${esc(q.name)} by Diamond Talk" loading="lazy"></div>
+				<div class="other-photo"><img src="/assets/img/wide/${q.id}-${alt(q)}.jpg" alt="${esc(q.name)} by Diamond Talk" loading="lazy"></div>
 				<div class="other-body">
 					<h3><a class="card-link" href="/showroom/${q.slug}/">${esc(q.name)}</a></h3>
 					<p class="other-sub t-mono">${esc(q.type)}</p>

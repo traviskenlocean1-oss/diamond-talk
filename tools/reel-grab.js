@@ -2,7 +2,7 @@
 // video element), for the pitch demo only. Saves raw webm + a poster frame per reel.
 //   node reel-grab.js            (all)    node reel-grab.js 04-cuban-1100   (one)
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const OUT = path.join(__dirname, '..', 'assets', 'raw');
+const OUT = process.env.OUTDIR || path.join(__dirname, '..', 'assets', 'raw');
 const REELS = [
   ['01-mlb-emerald', 'C01n1pTrMF7'], ['02-yak-did', 'CjaimbWg3_b'], ['03-lamar-gq', 'C_k_PBbu31t'],
   ['04-cuban-1100', 'Df-TsRXh6BK'], ['05-cuban-850-bussdown', 'Dd7Cma7BtJS'], ['06-cuban-850-rose', 'Dc7CjiEBjRf'],
@@ -40,8 +40,10 @@ async function grab(b, [name, code]) {
 }
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const only = process.argv.slice(2); const list = only.length ? REELS.filter(r => only.includes(r[0])) : REELS;
+  const only = process.argv.slice(2);
+  // name:code args grab any reel; bare names pick from REELS
+  const list = only.some(a => a.includes(':')) ? only.map(a => a.split(':')) : only.length ? REELS.filter(r => only.includes(r[0])) : REELS;
   const b = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
-  const q = [...list]; await Promise.all([0, 1, 2].map(async () => { while (q.length) await grab(b, q.shift()); }));
+  const q = [...list]; await Promise.all([0, 1].map(async () => { while (q.length) await grab(b, q.shift()); }));
   await b.close();
 })();

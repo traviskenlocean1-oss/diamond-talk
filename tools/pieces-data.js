@@ -127,7 +127,7 @@ const PIECES_RAW = [
                ['Yours', ['Pick your shapes and your colors. We will show you how they sit together.']]],
     quest: 'Hearts, pears, champagne.', questEm: 'What shapes are you?' }),
 
-  P({ id: '15-rm011', cat: 'watches', name: 'RM 011 Red Kite', type: 'Richard Mille, limited to 30 pieces', ex: 'Limited', poster: 'a',
+  P({ id: '15-rm011', cat: 'watches', name: 'RM 011 Red Kite', type: 'Richard Mille, limited to 30 pieces', ex: 'Limited', poster: 'b',
     sur: 'Richard Mille RM 011', side: ['Watches', '30 pieces'], bot: ['Red Kite', 'Sourced by Diamond Talk'],
     notes: [['Edition', 'Limited to 30 pieces worldwide.'],
             ['Case', 'The tonneau case Richard Mille is known for, shaped to the wrist.'],
@@ -139,7 +139,7 @@ const PIECES_RAW = [
                ['Yours', ['Send the reference or a picture. We will take it from there.']]],
     quest: 'Thirty made.', questEm: 'Which one are you after?' }),
 
-  P({ id: '05-cuban-850-bussdown', cat: 'chains', name: 'Bussdown Cuban', type: 'With a custom Guwop lock', ex: '850 g', poster: 'a',
+  P({ id: '05-cuban-850-bussdown', cat: 'chains', name: 'Bussdown Cuban', type: 'With a custom Guwop lock', ex: '850 g', poster: 'b',
     sur: 'Bussdown Cuban, 850 grams', side: ['Chains', '850 g'], bot: ['Fully iced', 'Custom Guwop lock'],
     notes: [['Lock', 'A custom lock that spells it out, iced like the rest of the chain.'],
             ['Bussdown', 'Bussdown means every surface, so the links show no gold at all.'],
@@ -187,7 +187,7 @@ const PIECES_RAW = [
                ['Yours', ['Send a picture of how you wear your chains. We will build around it.']]],
     quest: 'One chain or the whole stack.', questEm: 'How do you wear it?' }),
 
-  P({ id: '11-championship-ring', cat: 'rings', name: 'Championship Ring', type: 'Go big or go home', ex: 'Baguette + round', poster: 'c',
+  P({ id: '11-championship-ring', cat: 'rings', name: 'Championship Ring', type: 'Go big or go home', ex: 'Baguette + round', poster: 'a',
     sur: 'Custom championship ring', side: ['Rings', 'One of one'], bot: ['Baguette + round', 'Go big or go home'],
     notes: [['Top', 'Baguettes and rounds packed across the top, built big on purpose.'],
             ['Color', 'An enamel accent, the one hit of red in the ice.'],

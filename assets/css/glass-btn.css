@@ -1,0 +1,19 @@
+/* madetodisrupt .primary-btn (glass pill, text rolls up on hover) shared by /custom/ and /family/ */
+.primary-btn { width: 210px; height: 56px; position: relative; overflow: hidden; cursor: pointer; z-index: 4; display: flex; align-items: center; justify-content: center; color: #fff;
+  background: rgba(255, 255, 255, .06); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border-radius: 999px; border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .1); }
+.primary-btn::after { content: ""; position: absolute; inset: -60% -40%; background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .06) 25%, transparent 60%); transform: rotate(10deg); pointer-events: none; z-index: 0; }
+.primary-btn::before { content: ""; position: absolute; inset: 0; border-radius: 999px; pointer-events: none; z-index: 3; border: 1px solid transparent;
+  background: linear-gradient(315deg, rgba(135, 135, 135, .65) 0%, rgba(120, 120, 120, 0) 30%, rgba(120, 120, 120, 0) 70%, rgba(135, 135, 135, .65) 100%) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0); mask-composite: exclude; }
+.primary-btn > span { position: absolute; inset: 0; display: flex; gap: 6px; justify-content: center; align-items: center; z-index: 2; font-family: var(--grotesk); font-size: 14px; letter-spacing: .08em; font-weight: 600; }
+.primary-btn .text > *, .primary-btn .clone > * { display: inline-block; transition: transform .2s; }
+.primary-btn .clone > * { transform: translateY(60px); }
+@media (hover: hover) {
+  a:hover > .primary-btn .clone > *, button:hover > .primary-btn .clone > *, .primary-btn:hover .clone > * { transform: translateY(0); transition: transform .2s cubic-bezier(.215, .61, .355, 1); }
+  a:hover > .primary-btn .text > *, button:hover > .primary-btn .text > *, .primary-btn:hover .text > * { transform: translateY(-60px); transition: transform .2s cubic-bezier(.215, .61, .355, 1); }
+  a:hover > .primary-btn .clone > :nth-child(1), button:hover > .primary-btn .clone > :nth-child(1) { transition-delay: .15s; }
+  a:hover > .primary-btn .clone > :nth-child(2), button:hover > .primary-btn .clone > :nth-child(2) { transition-delay: .2s; }
+  a:hover > .primary-btn .clone > :nth-child(3), button:hover > .primary-btn .clone > :nth-child(3) { transition-delay: .25s; }
+}
+

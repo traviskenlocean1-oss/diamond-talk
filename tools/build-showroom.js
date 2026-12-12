@@ -39,8 +39,8 @@ ${header}
 <main class="sr">
   <div id="stage">
     <section id="hero" aria-label="Diamond Talk showroom">
-      <div class="wall" aria-hidden="true">${['10-sculpture-ring', '06-cuban-850-rose', '12-mt5l-pendant', '14-skydweller', '01-mlb-emerald'].map((id, i) => `
-        <div class="wall__col${i === 2 ? ' wall__col--c' : ''}"><video data-src="/assets/video/${id}.mp4" poster="/assets/img/pieces/${id}.jpg" muted loop playsinline></video></div>`).join('')}
+      <div class="wall" aria-hidden="true">${['w1-ap-gold', 'w2-rose-cuban', 'w3-daydate-white', 'w4-ap-skeleton', 'w5-iced-square'].map((id, i) => `
+        <div class="wall__col${i === 2 ? ' wall__col--c' : ''}"><video data-src="/assets/video/${id}.mp4" poster="/assets/img/reels/${id}.jpg" muted loop playsinline></video></div>`).join('')}
       </div>
       <div class="lockup">
         <p class="kicker"><span class="mask"><span>Showroom</span></span></p>
