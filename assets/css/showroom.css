@@ -5,7 +5,7 @@
 .sr { position: relative; }
 
 /* ============ STAGE (hero -> quote -> heading) ============ */
-#stage { position: relative; height: 100vh; overflow: hidden; background: var(--night); }
+#stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--night); }
 
 #hero { position: absolute; inset: 0; z-index: 1; background: #000; }
 /* five reels at full height, each 9:16 at its own size (no upscaling), centred, edges run off-screen */
@@ -35,7 +35,7 @@
 
 /* ============ CARDS (sticky stack, every piece full screen) ============ */
 #cards { position: relative; }
-.card { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--night); }
+.card { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--night); }
 .card picture { display: contents; }
 .card .bg { position: absolute; left: 0; right: 0; top: -12%; width: 100%; height: 112%; object-fit: cover; }
 .card .carvid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0; transition: opacity 1.1s ease; pointer-events: none; }
@@ -74,9 +74,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mask > span, #hero h1 span { transform: none; }
-  #quote { position: relative; left: auto; bottom: auto; transform: none; width: 100%; height: 100vh; }
+  #quote { position: relative; left: auto; bottom: auto; transform: none; width: 100%; height: 100vh; height: 100svh; }
   #quote .jheading { position: static; opacity: 1; color: var(--ink); padding: 3rem 0; }
   #quote .qstats, #quote .qbtn, .card .title span, .card .heading .yr, .card .heading .ex, .card .heading .type { opacity: 1; }
   #stage { height: auto; overflow: visible; }
-  #hero { position: relative; height: 100vh; }
+  #hero { position: relative; height: 100vh; height: 100svh; }
 }

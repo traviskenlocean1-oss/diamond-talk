@@ -190,16 +190,16 @@
     // read every rect first, then write: interleaving forced a layout per card per frame
     const rs = cards.map(el => el.getBoundingClientRect());
     cards.forEach((el, idx) => {
-      if (idx === cards.length - 1) { el.style.transform = 'none'; el.style.opacity = '1'; return; }
+      if (idx === cards.length - 1) { el.style.transform = 'none'; el.style.setProperty('--dim', 0); return; }
       const r = rs[idx], t = clamp((r.top + r.height / 2 - startPos) / (endPos - startPos), 0, 1);
       const te = clamp(Math.pow(easeOut(t), 1 / STICKY_BOOST), 0, 1), tf = clamp((te - .4) / .6, 0, 1);
-      el.style.transform = `scale(${lerp(1, SCALE_TO, te) * (1 - idx * .01)})`; el.style.opacity = lerp(1, OPACITY_TO, tf);
+      el.style.transform = `scale(${lerp(1, SCALE_TO, te) * (1 - idx * .01)})`; el.style.setProperty('--dim', (1 - lerp(1, OPACITY_TO, tf)).toFixed(3)); // dim with an overlay: fading opacity let the card behind ghost through
       // a card mostly covered by the next one stops decoding its video
       const v = el.querySelector('video'), hide = te > .35;
       if (v && hide !== covered.has(v)) { if (hide) { covered.add(v); v.pause(); } else { covered.delete(v); if (v.src) v.play().catch(() => {}); } }
     });
   }
-  if (!reduce && innerWidth > 767) { addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(stick); } }, { passive: true }); addEventListener('resize', stick); stick(); }
+  if (!reduce) { addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(stick); } }, { passive: true }); addEventListener('resize', stick); stick(); }
 
   /* ---------- videos: load + play only while on screen ---------- */
   const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {

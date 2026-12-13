@@ -6,12 +6,12 @@ body.custom { background: #0d0d0d; color: #fff; }
 
 /* ---------- hero (.poc-tilt-section) ---------- */
 :root { --poc-bg: #0d0d0d; --poc-max-tilt: 14deg; --poc-max-shift: 18px; --poc-perspective: 900px; --poc-orbit-w: min(1280px, 98vw); --poc-orbit-h: 520px; }
-.poc-tilt-section { width: 100%; min-height: 100vh; position: relative; overflow: hidden; isolation: isolate; background: var(--poc-bg); }
+.poc-tilt-section { width: 100%; min-height: 100vh; min-height: 100svh; position: relative; overflow: hidden; isolation: isolate; background: var(--poc-bg); }
 .poc-orbit-wrap { width: var(--poc-orbit-w); height: var(--poc-orbit-h); position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); pointer-events: none; z-index: 1; opacity: .95;
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(circle at 50% 50%, #000 66%, transparent 100%); }
 .poc-orbit-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.poc-tilt-stage { width: 100%; height: 100%; min-height: 100vh; perspective: var(--poc-perspective); display: grid; place-items: center; position: relative; z-index: 2; }
-.poc-tilt-layer { width: 100%; height: 100%; min-height: 100vh; position: relative; transform-style: preserve-3d; will-change: transform; transition: transform 220ms ease; z-index: 2; }
+.poc-tilt-stage { width: 100%; height: 100%; min-height: 100vh; min-height: 100svh; perspective: var(--poc-perspective); display: grid; place-items: center; position: relative; z-index: 2; }
+.poc-tilt-layer { width: 100%; height: 100%; min-height: 100vh; min-height: 100svh; position: relative; transform-style: preserve-3d; will-change: transform; transition: transform 220ms ease; z-index: 2; }
 .poc-center { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: center; gap: 15px; place-items: center; text-align: center; pointer-events: none; padding: 24px 16px; }
 .poc-title { margin: 120px 0 14px; color: #fff; font-family: var(--display); font-weight: 400; line-height: .92; font-size: clamp(40px, 6.2vw, 88px); letter-spacing: -.03em; text-transform: uppercase; }
 .poc-desc { margin: 0; color: rgba(255, 255, 255, .55); font-family: var(--grotesk); font-weight: 500; line-height: 1.6; font-size: clamp(14px, 1.6vw, 18px); max-width: 58ch; }
@@ -63,8 +63,9 @@ body.custom { background: #0d0d0d; color: #fff; }
 /* ---------- sticky cards (0203435 / 038233a) ---------- */
 .sticky-cards { background: #0d0d0d; padding: 0 24px; position: relative; }
 .sticky-cards__in { max-width: 1140px; margin: 0 auto; padding-top: 100px; }
-.sticky-card { position: sticky; top: 100px; z-index: 1; border-radius: 32px; background: #000; margin: 0 23px 24px; height: 68vh; min-height: 420px; display: flex; transform-origin: top center; will-change: transform, opacity; }
+.sticky-card { position: sticky; top: 100px; z-index: 1; border-radius: 32px; background: #000; margin: 0 23px 24px; height: 68vh; min-height: 420px; display: flex; transform-origin: top center; will-change: transform; }
 .sticky-card:last-child { position: relative; top: auto; }
+.sticky-card::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; background: #0d0d0d; opacity: var(--dim, 0); pointer-events: none; }
 .sticky-card__media { flex: 1 1 50%; border-radius: 25px 0 0 25px; overflow: hidden; position: relative; background: #111; }
 .sticky-card__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sticky-card__text { flex: 1 1 50%; border-radius: 0 25px 25px 0; background: #000; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; }

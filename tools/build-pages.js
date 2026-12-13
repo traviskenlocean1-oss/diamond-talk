@@ -99,7 +99,7 @@ const FAM = [
   { n: 'Art Basel 2026', l: 'Our first Art Basel event', img: 'family-20', v: 'f4', code: 'DgfvfWMB_5t' },
   { n: 'Art Blazin 2026', l: 'Hosted by Diamond Talk', img: 'family-29', code: 'Dgi7bMMpe0A' },
   { n: 'Scorpio celebration', l: 'When the city knows the brand', img: 'family-28', code: 'DRZ7KGXkVVm' },
-  { n: 'The store', l: 'Official store, coming fall 2027', img: 'family-12', code: 'DdrgO8OunXs' },
+  { n: 'The store', l: 'Official store, coming fall 2027', img: 'store', v: 'k3-store', code: 'DdrgO8OunXs' },
 ];
 const famImg = f => /^family-/.test(f.img) ? `/assets/img/pick/${f.img}.jpg` : `/assets/img/family/${f.img}.jpg`;
 const famCard = f => `<a class="friends__block" href="${f.href || `https://www.instagram.com/p/${f.code}/`}"${f.href ? '' : ' target="_blank" rel="noopener"'}>

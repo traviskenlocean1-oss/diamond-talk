@@ -8,7 +8,7 @@ body.piece { background: var(--night); }
 
 /* ============ STICKY STACK ============ */
 .piece main { position: relative; }
-.sec { position: sticky; top: 0; min-height: 100vh; overflow: hidden; }
+.sec { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; overflow: hidden; }
 .sec.dark { background: var(--night); color: var(--cream); }
 .sec.light { background: var(--cream); color: var(--ink); }
 .piece main > :nth-child(1) { z-index: 1; }
@@ -23,7 +23,7 @@ body.piece { background: var(--night); }
 .piece picture { display: contents; }
 
 /* ============ HERO ============ */
-#f-hero { height: 100vh; background: #000; }
+#f-hero { height: 100vh; height: 100svh; background: #000; }
 #f-hero .ph { position: absolute; inset: 0; }
 #f-hero .ph video { width: 100%; height: 100%; object-fit: cover; }
 #f-hero .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55) 0, rgba(0,0,0,0) 38%), linear-gradient(to bottom, rgba(0,0,0,.35) 0, rgba(0,0,0,0) 22%); }
@@ -43,7 +43,7 @@ body.piece { background: var(--night); }
 @keyframes f-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 
 /* ============ ANNOTATED PHOTOS ============ */
-.photo { height: 100vh; color: #fff; }
+.photo { height: 100vh; height: 100svh; color: #fff; }
 .photo .frame { position: absolute; inset: 0; overflow: hidden; }
 .photo .frame img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); will-change: transform; }
 .photo .frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.18) 38%, transparent 60%); }
@@ -57,7 +57,7 @@ body.piece { background: var(--night); }
 .photo .annot .dot { position: absolute; left: 0; bottom: -14px; width: 4px; height: 4px; border-radius: 50%; background: #fff; opacity: 0; }
 
 /* ============ THE DETAIL (hover grows up) ============ */
-#f-gal { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 12vh var(--gutter) 8vh; }
+#f-gal { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 12vh var(--gutter) 8vh; }
 #f-gal .gtitle { font-size: clamp(22px, 2.92vw, 42px); margin: 0 0 6vh; }
 #f-gal .row { display: grid; grid-template-columns: 1fr 1.25fr .7fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: end; }
 #f-gal figure { overflow: hidden; margin: 0; }
@@ -87,7 +87,7 @@ body.piece { background: var(--night); }
 
 /* ============ OUTRO PARALLAX ============ */
 #f-outro { position: relative; background: var(--night); min-height: 280vh; }
-#f-outro .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+#f-outro .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 #f-outro .stage img { position: absolute; top: -16%; left: 0; width: 100%; height: 124%; object-fit: cover; }
 #f-outro .stage::after { content: ''; position: absolute; inset: 0; background:
   linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.62) 22%, rgba(0,0,0,.34) 48%, rgba(0,0,0,.10) 72%, rgba(0,0,0,0) 92%),
@@ -122,7 +122,7 @@ body.piece { background: var(--night); }
 @media (max-width: 880px) { #f-acq .acq { grid-template-columns: 1fr; } #f-acq .acq-form .f2 { grid-template-columns: 1fr; } }
 
 /* ============ NEXT PIECE ============ */
-#f-next { position: relative; height: 100vh; overflow: hidden; background: var(--night); } /* theirs stays sticky under a one-line legal bar; our full footer would cover it, so it scrolls */
+#f-next { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--night); } /* theirs stays sticky under a one-line legal bar; our full footer would cover it, so it scrolls */
 #f-next a { position: absolute; inset: 0; z-index: 2; display: block; color: #fff; }
 #f-next .bg { position: absolute; left: 0; right: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; }
 #f-next a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.1) 55%, rgba(0,0,0,.35)); }
