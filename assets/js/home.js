@@ -1,6 +1,7 @@
 // Diamond Talk home: Premotio story scene rebuilt for jewelry.
 // Stage timings were measured from premotio.com at 1512x696 (references/film/premotio-*.jpg), in screen heights (scrollY / innerHeight):
 //   scatter 0-0.36 · cylinder 1.08-2.15 · widen 2.5 · wall 3.6-6.47 (title in at 3.3-3.75) · ribbon 7.18 · carousel 7.9
+//   (retimed 12-13 for Travis, see CYL / WALL_IN / WALL_OUT below; the stage sizes are still premotio's)
 //   categories: item k starts at 8.69 + 1.293k, morph runs +0.07 to +0.72 of the item.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
@@ -33,8 +34,13 @@ const texIndex = n => FILES.indexOf(n);
 const N = 84, CW = 112, CH = CW * 4 / 3;
 
 // ---------- story timeline ----------
-const C0 = 8.69, STEP = 1.293, ITEMS = 7;
-const STOPS = [[0, 'scatter'], [.36, 'scatter'], [1.08, 'cyl'], [2.15, 'cyl'], [2.5, 'wide'], [3.6, 'wall'], [6.47, 'wall'], [7.18, 'ribbon'], [7.9, 'cat0']];
+// Travis 12-13: the cylinder formed too fast after the floating cards (was .36 -> 1.08), and the "One of none" wall
+// sat too long (was 3.6 -> 6.47). Build-ups now run slower, the wall holds about half as long and its cards drift
+// faster, so the whole story is ~1.2 screens shorter.
+const CYL = 1.4, CYL_OUT = 2.25, WIDE = 2.7, WALL_IN = 3.9, WALL_OUT = 5.3, CAT0 = WALL_OUT + 1.43;
+const WALL_DRIFT = 63; // px the wall slides over its hold (same distance as before, covered in less scroll)
+const C0 = CAT0 + .79, STEP = 1.293, ITEMS = 7;
+const STOPS = [[0, 'scatter'], [.36, 'scatter'], [CYL, 'cyl'], [CYL_OUT, 'cyl'], [WIDE, 'wide'], [WALL_IN, 'wall'], [WALL_OUT, 'wall'], [WALL_OUT + .71, 'ribbon'], [CAT0, 'cat0']];
 // morph between categories over .6 of a screen (was .4: cards crossed too fast and read as a jump, Travis 12-12)
 for (let k = 1; k < ITEMS; k++) STOPS.push([C0 + STEP * k + .02, 'cat' + (k - 1)], [C0 + STEP * k + .62, 'cat' + k]);
 const STORY_END = C0 + STEP * ITEMS, RIDE = [STORY_END + .15, STORY_END + 2.55];
@@ -123,14 +129,14 @@ const F = {
   wide(i, c, t, P) { return F.cyl(i, c, t, P, 1); },
   wall(i, c, t, P) {
     const o = S(), cols = 12, col = i % cols, row = Math.floor(i / cols), s = phone ? W / 300 : 1.5 * H / 696, px = CW * s + 14, py = CH * s + 14;
-    const drift = (P - 3.6) * 22;
+    const drift = (P - WALL_IN) * WALL_DRIFT / (WALL_OUT - WALL_IN);
     v3.set((col - (cols - 1) / 2) * px + drift + (row % 2) * px * .5, (row - 3) * py, 0).applyMatrix4(wallM);
     o.x = v3.x + box.wall.x + (phone ? 0 : W * .02); o.y = v3.y + box.wall.y + (phone ? 0 : H * .08); o.z = v3.z - 140;
     o.rx = wallEuler.x; o.ry = wallEuler.y; o.rz = wallEuler.z; o.s = s; o.tex = (i * 7) % FILES.length; o.clip = 1; return o;
   },
   ribbon(i, c, t, P) {
     if (i % 4) return hide(F.scatter(i, c, t, P));
-    const o = S(), q = i / (N - 1), sp = (P - 6.47) * .05 + t * .01;
+    const o = S(), q = i / (N - 1), sp = (P - WALL_OUT) * .05 + t * .01;
     const u = q + sp;
     o.x = -W * .55 + q * W * 1.35; o.y = H * .22 * Math.sin(u * Math.PI * 2.2) - (q - .5) * H * .35;
     o.z = -700 + q * 650; o.ry = -.55 + Math.sin(u * 6) * .25; o.rx = Math.cos(u * 5) * .3; o.rz = -.2;
@@ -308,22 +314,22 @@ function frame(now) {
   renderer.render(scene, camera);
 
   // hero: title chars leave right to left 0.36 -> 0.9, texts leave first
-  const heroOut = clamp((P - .3) / .6);
+  const heroOut = clamp((P - .3) / .75);
   scrubChars(heroChars, 1 - heroOut, -1);
   heroTexts.forEach((p, j) => fadeBlock(p, 1 - clamp((P - .2 - j * .05) / .3)));
   vis(secs.hero, 1 - heroOut);
 
-  // library: title in 3.3 -> 3.75 (left to right), copy 3.6 -> 3.95, button 3.9 -> 4.1; out 6.1 -> 6.75
-  const libIn = clamp((P - 3.3) / .45), libOut = clamp((P - 6.05) / .3);
+  // library: title in just before the wall lands (left to right), copy + button after; out just before the wall leaves
+  const libIn = clamp((P - WALL_IN + .3) / .45), libOut = clamp((P - WALL_OUT + .42) / .3);
   scrubChars(libChars, libIn * (1 - libOut), 1);
-  libTexts.forEach((p, j) => fadeBlock(p, clamp((P - 3.6 - j * .15) / .35) * (1 - clamp((P - 5.75 + j * .12 - .24) / .25))));
+  libTexts.forEach((p, j) => fadeBlock(p, clamp((P - WALL_IN - j * .15) / .35) * (1 - clamp((P - WALL_OUT + .48 + j * .12) / .25))));
   vis(secs.library, libIn * (1 - libOut));
 
   // categories: list in 7.9 -> 8.3, arrow follows the item
-  const catIn = clamp((P - 8.0) / .3), catOut = clamp((P - STORY_END - .2) / .6);
+  const catIn = clamp((P - CAT0 - .1) / .3), catOut = clamp((P - STORY_END - .2) / .6);
   secs.categories.style.opacity = (1 - catOut).toFixed(3);
   names.forEach((n, j) => { const v = ease3((catIn * 1.4) - j * .06); n.parentElement.style.clipPath = 'none'; n.style.opacity = v; if (active !== j) n.style.transform = `translateX(${((1 - v) * 103).toFixed(1)}px)`; });
-  arrow.style.opacity = clamp((P - 8.2) / .3);
+  arrow.style.opacity = clamp((P - CAT0 - .3) / .3);
   vis(secs.categories, catIn * (1 - catOut));
   const k = clamp(Math.floor((P - C0) / STEP), 0, ITEMS - 1);
   setActive(k);
