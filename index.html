@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/css/home.css">
 <link rel="stylesheet" href="/assets/css/brand.css">
 <link rel="stylesheet" href="/assets/css/oasis.css">
+<link rel="stylesheet" href="/assets/css/closing.css">
 <link rel="stylesheet" href="/assets/css/daydate.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="application/ld+json">
@@ -267,16 +268,48 @@
   </div>
 </section>
 
-  <section id="contact" class="start" aria-labelledby="start-title">
-    <div class="start__content">
-      <div class="start__words">
-        <h2 id="start-title" class="start__title"><span>Send the idea. See how loud <span class="start__bracket"><span>it <span aria-hidden="true">(</span></span><span class="start__marquee"><span class="start__marquee-size" data-word="talks" aria-hidden="true"></span><span class="start__marquee-track"><span class="start__marquee-word">talks</span><span class="start__marquee-word start__marquee-copy" data-word="talks" aria-hidden="true"></span></span></span><span aria-hidden="true">)</span></span></span></h2>
-        <p class="start__text">A photo, a sketch, a name or a budget. DM it and we take it from there.</p>
+  <!-- closing (Travis 12-13): the last two blocks of a collection-belooussoff.com car page, rebuilt for Diamond Talk:
+       their "Acquire" form, then their "next car" photo where the name sits between the photo and a cut-out of the car -->
+  <section id="contact" class="acq-sec" aria-labelledby="acq-title">
+    <div class="acq">
+      <div class="acq-left">
+        <h2 id="acq-title" class="acq-h">Order</h2>
+        <p class="acq-lede">Pieces like these are built, not pulled off a shelf.</p>
+        <p class="acq-copy">Fill this in and we write the DM for you. It copies to your clipboard and opens Diamond Talk on Instagram, so all you do is paste and send.</p>
       </div>
-      <div class="start__actions">
-        <a href="https://ig.me/m/diamondtalkonly" target="_blank" rel="noopener" class="app-button app-button--primary app-button--l"><span class="app-button__skin" aria-hidden="true"></span><span class="app-button__frame"><span class="app-button__content"><span class="app-button__arrow-start" aria-hidden="true"></span><span class="app-button__label">DM to order</span><span class="app-button__arrow-end" aria-hidden="true"></span></span></span></a>
-        <a href="/showroom/" class="app-button app-button--secondary app-button--l"><span class="app-button__skin" aria-hidden="true"></span><span class="app-button__frame"><span class="app-button__content"><span class="app-button__arrow-start" aria-hidden="true"></span><span class="app-button__label">Enter the showroom</span><span class="app-button__arrow-end" aria-hidden="true"></span></span></span></a>
-      </div>
+      <form class="acq-form" novalidate>
+        <div class="f2">
+          <div class="field"><label for="acq-name">Name</label><input id="acq-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="acq-ig">Instagram</label><input id="acq-ig" name="ig" type="text" autocomplete="off" placeholder="@"></div>
+        </div>
+        <div class="f2">
+          <div class="field"><label for="acq-who">You are</label>
+            <select id="acq-who" name="who" required><option value="" selected disabled hidden></option><option>Buying for myself</option><option>Buying a gift</option><option>An artist or a team</option><option>Something else</option></select></div>
+          <div class="field"><label for="acq-city">City</label><input id="acq-city" name="city" type="text" autocomplete="address-level2"></div>
+        </div>
+        <div class="f2">
+          <div class="field"><label for="acq-budget">Budget</label>
+            <select id="acq-budget" name="budget"><option value="" selected disabled hidden></option><option>Under $5,000</option><option>$5,000 to $15,000</option><option>$15,000 to $50,000</option><option>$50,000 and up</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="acq-piece">Piece</label>
+            <select id="acq-piece" name="piece"><option selected>Something custom</option><option>Cuban link</option><option>Tennis chain</option><option>Pendant</option><option>Bracelet</option><option>Ring</option><option>Watch</option><option>Grillz</option></select></div>
+        </div>
+        <div class="field"><label for="acq-idea">Your idea</label><textarea id="acq-idea" name="idea" rows="1" required></textarea></div>
+        <button type="submit" class="acq-submit">+ Write my DM +</button>
+        <p class="acq-note" id="acq-note" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="next" aria-labelledby="start-title">
+    <img class="next__bg" src="/assets/img/closing/next-bg.webp" alt="" width="1820" height="1280" loading="lazy" decoding="async">
+    <div class="next__row">
+      <span class="next__kick">Send the idea.</span>
+      <h2 id="start-title" class="next__nm">See how loud <span class="start__bracket"><span>it <span aria-hidden="true">(</span></span><span class="start__marquee"><span class="start__marquee-size" data-word="talks" aria-hidden="true"></span><span class="start__marquee-track"><span class="start__marquee-word">talks</span><span class="start__marquee-word start__marquee-copy" data-word="talks" aria-hidden="true"></span></span></span><span aria-hidden="true">)</span></span></h2>
+    </div>
+    <img class="next__fg" src="/assets/img/closing/next-fg.webp" alt="Rose gold Audemars Piguet Royal Oak chronograph with a blue dial, from Diamond Talk" width="1820" height="1280" loading="lazy" decoding="async">
+    <div class="next__foot">
+      <p class="next__text">A photo, a sketch, a name or a budget. DM it and we take it from there.</p>
+      <div class="next__cta"><a href="https://ig.me/m/diamondtalkonly" target="_blank" rel="noopener">+ DM to order +</a><a href="/showroom/">+ Enter the showroom +</a></div>
     </div>
   </section>
 </main>

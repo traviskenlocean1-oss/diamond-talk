@@ -405,3 +405,26 @@ window.__dt = { lenis, stops: STOPS, C0, STEP };
 
 // start: the drifting thumbnails were cut (12-12, read as low quality); the closing line stands on black.
 
+
+// closing (belooussoff): the order form writes the DM like the piece pages do, and the photo + cut-out ease from
+// 112% to 100% as the section arrives (theirs scales the photo only; scaling both keeps the cut-out on its photo)
+{
+  const form = document.querySelector('.acq-form'), note = document.getElementById('acq-note');
+  form && form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let ok = true;
+    form.querySelectorAll('[required]').forEach(f => { const bad = !f.value.trim(); f.closest('.field').classList.toggle('bad', bad); if (bad) ok = false; });
+    if (!ok) { note.textContent = 'Fill in your name, who you are and your idea.'; return; }
+    const v = n => (form.elements[n].value || '').trim();
+    const msg = [`Hi Diamond Talk, I'm ${v('name')}${v('city') ? ' from ' + v('city') : ''}.`, `Piece: ${v('piece')}`, `I'm ${v('who').toLowerCase()}.`,
+      v('budget') ? `Budget: ${v('budget')}` : '', `Idea: ${v('idea')}`, v('ig') ? `My IG: ${v('ig')}` : ''].filter(Boolean).join('\n');
+    let copied = false;
+    try { await navigator.clipboard.writeText(msg); copied = true; } catch (err) {}
+    window.open('https://ig.me/m/diamondtalkonly', '_blank', 'noopener');
+    note.innerHTML = copied ? 'Your message is copied. Paste it in the Instagram DM that just opened.'
+      : `Copy this into the DM: <br>${msg.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>')}`;
+  });
+  const next = document.querySelector('.next'), layers = next ? [...next.querySelectorAll('.next__bg, .next__fg')] : [];
+  const settle = () => { const p = clamp((innerHeight - next.getBoundingClientRect().top) / innerHeight); const k = (1.12 - .12 * p).toFixed(4); layers.forEach(l => { l.style.transform = `scale(${k})`; }); };
+  if (next && !matchMedia('(prefers-reduced-motion: reduce)').matches) { lenis.on('scroll', settle); addEventListener('resize', settle); settle(); }
+}

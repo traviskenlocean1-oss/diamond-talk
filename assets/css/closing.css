@@ -1,0 +1,51 @@
+/* Home closing (Travis 12-13): the last two blocks of a collection-belooussoff.com car page, values from their
+   fiche-motion.css / recit.css (read 12-13), type swapped to Inter Tight and copy to Diamond Talk.
+   1. #f-acq "Acquire": dark block, title + lede + copy left, underline-only form right.
+   2. #f-next "next car": full-screen photo, the name in giant capitals, then a cut-out of the subject laid over the
+      name ("sandwich"), so the piece stands in front of the words. Their photo eases from 112% to 100% as it arrives. */
+
+.acq-sec{position:relative;background:#242424;color:#faf7f2;padding:clamp(5rem,12vh,9rem) 0 clamp(4rem,9vh,7rem);margin-top:2rem}
+.acq-sec .acq{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,5rem);padding:0 var(--layout-margin);align-items:start;max-width:1440px;margin:0 auto}
+.acq-left{max-width:30rem}
+.acq-h{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(22px,2.92vw,42px);line-height:1;letter-spacing:-.01em;margin:0 0 1.4rem}
+.acq-lede{font-family:var(--grotesk);font-weight:800;text-transform:uppercase;font-size:clamp(14px,1.2vw,18px);line-height:1.15;letter-spacing:-.005em;margin:0 0 1.2rem}
+.acq-copy{color:rgba(250,247,242,.6);max-width:26rem;font-size:13px;line-height:1.7;margin:0}
+.acq-form{display:grid;gap:1.6rem}
+.acq-form .f2{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.acq-form .field{display:grid;gap:.5rem}
+.acq-form label{font-size:11px;letter-spacing:.04em;color:rgba(250,247,242,.55)}
+.acq-form input,.acq-form select,.acq-form textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(250,247,242,.35);border-radius:0;outline:none;color:#faf7f2;font:400 14px/1.4 var(--grotesk);padding:.5rem 0;-webkit-appearance:none;appearance:none}
+.acq-form select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23faf7f2' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right .2rem center;padding-right:1.6rem;cursor:pointer}
+.acq-form select option{color:#111}
+.acq-form textarea{resize:none;min-height:2.4rem}
+.acq-form input::placeholder{color:rgba(250,247,242,.35)}
+.acq-form input:focus,.acq-form select:focus,.acq-form textarea:focus{border-color:#faf7f2}
+.acq-form .field.bad input,.acq-form .field.bad select,.acq-form .field.bad textarea{border-color:#e0806a}
+.acq-submit{justify-self:start;background:none;border:0;padding:0;margin-top:.4rem;color:#faf7f2;font:700 15px/1 var(--grotesk);text-transform:uppercase;letter-spacing:-.005em;cursor:pointer;transition:opacity .3s}
+.acq-submit:hover{opacity:.7}
+.acq-note{color:rgba(250,247,242,.5);min-height:1.1em;font-size:12px;line-height:1.5;margin:0}
+@media (max-width:880px){.acq-sec .acq{grid-template-columns:1fr}.acq-form .f2{grid-template-columns:1fr}}
+
+.next{position:relative;height:100vh;height:100svh;overflow:hidden;background:#071226;color:#fff}
+.next__bg,.next__fg{position:absolute;left:0;right:0;top:-6%;width:100%;height:112%;object-fit:cover;will-change:transform}
+.next__fg{z-index:3;pointer-events:none}
+.next::after{content:"";position:absolute;inset:auto 0 0;height:38%;z-index:3;pointer-events:none;background:linear-gradient(to top,rgba(4,8,18,.72),rgba(4,8,18,0))}
+/* the name sits just above the watch's bezel so the case covers its lower third, like the car roof over "Le Léman";
+   on wide screens the photo is sized by the width, so the bezel line moves with 50% - 13vw */
+.next__row{position:absolute;left:0;right:0;top:max(15%,calc(50% - 13vw));transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.55rem;padding:0 var(--layout-margin);text-align:center}
+.next__kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;text-shadow:0 1px 12px rgba(3,8,20,.7)}
+.next__nm{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:max(38px,min(6.4vw,124px));line-height:.9;letter-spacing:-.02em;white-space:nowrap;margin:0;text-shadow:0 4px 40px rgba(3,8,20,.35)}
+.next__foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;padding:0 var(--layout-margin) clamp(1.5rem,5vh,3rem)}
+.next__text{max-width:22rem;font-size:14px;line-height:1.5;color:rgba(255,255,255,.78);margin:0}
+.next__cta{display:flex;gap:2.2rem}
+.next__cta a{color:#fff;text-decoration:none;font:700 15px/1 var(--grotesk);text-transform:uppercase;white-space:nowrap;transition:opacity .3s}
+.next__cta a:hover{opacity:.7}
+@media (aspect-ratio < 1.42){ /* photo sized by the height here: the bezel sits near 31% of the screen */
+  .next__row{top:24%}
+}
+@media (max-width:760px){
+  .next__nm{white-space:normal;font-size:clamp(40px,13vw,90px);line-height:.88}
+  .next__row{top:22%}
+  .next__foot{flex-direction:column;align-items:flex-start;gap:1.1rem}
+  .next__cta{flex-direction:column;gap:1rem}
+}
