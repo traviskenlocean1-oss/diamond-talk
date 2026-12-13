@@ -9,6 +9,7 @@ if (root) init(root);
 async function init(root) {
   const stage = root.querySelector('.dd3__stage'), canvas = root.querySelector('.dd3__canvas');
   const L = n => root.querySelector(`[data-l="${n}"]`);
+  const dark = root.querySelector('.dd3__dark');
   const el = { title: L('title'), model: L('model'), arc: L('arc'), lines: L('lines'), notesR: L('notes-r'), notesL: L('notes-l'), vert: L('vert'), tag: L('tag'), parts: L('parts'), end: L('end') };
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => (t = clamp(t), t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -21,7 +22,7 @@ async function init(root) {
   await Promise.all(['700 40px Inter', '600 40px Inter', '400 40px "Krona One"'].map(f => document.fonts.load(f).catch(() => {})));
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
   const scene = new THREE.Scene(); scene.environment = studioEnvironment(renderer);
-  const { watch, parts, M } = buildWatch(renderer); window.__dd = { parts, M, scene };
+  const { watch, parts, M } = buildWatch(renderer);
   const pivot = new THREE.Group(); pivot.add(watch); scene.add(pivot);
   watch.rotation.order = 'YXZ';
   const cam = new THREE.PerspectiveCamera(20, 1, 10, 2000); const D = 260; cam.position.set(0, 0, D);
@@ -35,13 +36,13 @@ async function init(root) {
     [4.1, .5, .5, .46, .1, .1, 0, 0], [4.6, .5, .5, .46, .1, .1, 0, 0],      // face on
     [5.9, .53, .5, .5, .06, 1.5708, 0, 0],        // turned to the crown side
     [6.4, .33, .53, .38, .12, 1.12, 0, 0], [7.0, .33, .53, .38, .12, 1.12, 0, 1], [7.35, .33, .53, .38, .12, 1.12, 0, 1], // taken apart
-    [7.9, .5, .36, .38, .22, -.42, 0, 0], [8.2, .5, .36, .38, .22, -.42, 0, 0],
+    [7.9, .5, .38, .29, .22, -.42, 0, 0], [8.2, .5, .38, .29, .22, -.42, 0, 0],
   ];
   const KM = [ // phone: always centred, a bit higher so notes fit underneath
     [0, .5, .52, .3, .10, -.18, 0, 0], [.35, .5, .52, .3, .10, -.18, 0, 0], [1.4, .5, .5, .34, .48, .95, -.5, 0],
-    [2.5, .5, .4, .32, .32, .8, .08, 0], [3.5, .5, .4, .32, .28, .62, .05, 0], [4.1, .5, .44, .32, .1, .1, 0, 0], [4.6, .5, .4, .32, .1, .1, 0, 0],
-    [5.9, .5, .4, .34, .06, 1.5708, 0, 0], [6.4, .26, .42, .24, .12, 1.12, 0, 0], [7.0, .26, .42, .24, .12, 1.12, 0, 1], [7.35, .26, .42, .24, .12, 1.12, 0, 1],
-    [7.9, .5, .34, .26, .22, -.42, 0, 0], [8.2, .5, .34, .26, .22, -.42, 0, 0],
+    [2.5, .52, .4, .28, .32, .8, .08, 0], [3.5, .52, .4, .28, .28, .62, .05, 0], [4.1, .5, .44, .32, .1, .1, 0, 0], [4.6, .5, .4, .32, .1, .1, 0, 0],
+    [5.9, .58, .4, .27, .06, 1.5708, 0, 0], [6.4, .4, .45, .17, .12, 1.12, 0, 0], [7.0, .4, .45, .17, .12, 1.12, 0, 1], [7.35, .4, .45, .17, .12, 1.12, 0, 1],
+    [7.9, .5, .38, .24, .22, -.42, 0, 0], [8.2, .5, .38, .24, .22, -.42, 0, 0],
   ];
   const sample = (K, s) => {
     let i = 0; while (i < K.length - 2 && s > K[i + 1][0]) i++;
@@ -79,11 +80,12 @@ async function init(root) {
     if (!live) return;
     const r = root.getBoundingClientRect(), range = r.height - H;
     s = clamp(-r.top / range) * 8.2;
+    if (dark) dark.style.opacity = 1 - ease(clamp(1 - r.top / (H * .85))); // lights come on as the stage slides in
     const k = sample(phone ? KM : KD, s), t = (now - t0) / 1000;
     const scale = k[3] * visH / 48;
     pivot.position.set((k[1] - .5) * visH * cam.aspect, (.5 - k[2]) * visH, 0); pivot.scale.setScalar(scale);
     watch.rotation.set(k[4] + Math.sin(t * .6) * .015, k[5] + Math.sin(t * .45) * .02, k[6]);
-    for (const [n, d] of Object.entries(EXP)) parts[n].position.z = d * k[7];
+    for (const [n, d] of Object.entries(EXP)) parts[n].position.z = d * k[7] * (phone ? .8 : 1);
     // taken apart, the crystal has nothing behind it to refract: show it as a clear ghost instead of a white plate
     const apart = k[7] > .02; if (apart !== wasApart) { wasApart = apart; parts.crystal.traverse(o => { if (o.isMesh && o.userData.glass !== false) { o.userData.m0 ??= o.material; o.material = apart && o.material.transmission ? ghost : o.userData.m0; } }); }
     renderer.render(scene, cam);
