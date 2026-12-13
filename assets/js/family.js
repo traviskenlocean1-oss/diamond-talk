@@ -3,6 +3,7 @@
    column 2 starts at -30px and sinks 0.0059px per px. Cards with a reel play it on hover (phones: while
    the card sits in the middle of the screen), the way the showroom cards do. */
 (() => {
+  const onFrame = fn => { let q = false; return () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; fn(); }); } }; }; // one update per frame, however many scroll events
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.querySelector('.hero__bg');
   if (hero) { hero.src = hero.dataset.src; hero.play().catch(() => {}); }
@@ -18,7 +19,7 @@
   const cols = [...document.querySelectorAll('.friends__col')];
   const SPEED = [[73.5, -.0126], [-30.7, .0059], [73.5, -.0126]];
   const para = () => { if (innerWidth <= 991) return; const y = scrollY; cols.forEach((c, i) => { c.style.transform = `translate3d(0, ${(SPEED[i][0] + SPEED[i][1] * y).toFixed(2)}px, 0)`; }); };
-  if (!reduce) { para(); addEventListener('scroll', () => requestAnimationFrame(para), { passive: true }); addEventListener('resize', para); }
+  if (!reduce) { para(); addEventListener('scroll', onFrame(para), { passive: true }); addEventListener('resize', para); }
 
   // reels on the cards
   const start = b => { const v = b.querySelector('.friends__vid'); if (!v) return; if (!v.src) v.src = v.dataset.src; v.play().then(() => b.classList.add('is-playing')).catch(() => {}); };

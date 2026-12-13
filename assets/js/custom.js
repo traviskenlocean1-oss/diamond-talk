@@ -2,6 +2,7 @@
    reveal are their code (widgets 0fdd9d4, 038233a, d5c4543) with our pictures; the word/video scale
    follows their Elementor motion-fx curves measured at 1512x696 (video 1 -> 1.9, word 1.6 -> 1). */
 (() => {
+  const onFrame = fn => { let q = false; return () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; fn(); }); } }; }; // one update per frame, however many scroll events
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- hero: tilt cards ---------- */
@@ -46,9 +47,9 @@
     { top: '12%', right: '4%', z: 46, drift: 0.95, w: 150, h: 82, rx: 0, ry: -12, rz: -6, tx: 0, ty: 0 },
     { hide: true },
     { bottom: '9%', right: '4%', z: 48, drift: 1.00, w: 150, h: 108, rx: 0, ry: -10, rz: 3, tx: 0, ty: 0 },
-    { bottom: '38%', right: '6%', z: 40, drift: 0.90, w: 100, h: 136, rx: 0, ry: -6, rz: 2, tx: 0, ty: 0 },
+    { hide: true }, // phone: the two mid cards sat on the headline and subtitle
     { bottom: '9%', left: '4%', z: 46, drift: 0.95, w: 150, h: 108, rx: 0, ry: 10, rz: -2, tx: -8, ty: 6 },
-    { bottom: '42%', left: '5%', z: 34, drift: 1.00, w: 92, h: 92, rx: 0, ry: 8, rz: -8, tx: 0, ty: 0 },
+    { hide: true },
   ];
   const MQ_SM = matchMedia('(max-width: 720px)'), MQ_MD = matchMedia('(max-width: 1024px)'), MQ_SL = matchMedia('(max-width: 1280px)');
   const layoutKey = () => MQ_SM.matches ? 'sm' : MQ_MD.matches ? 'md' : MQ_SL.matches ? 'sl' : 'lg';
@@ -72,15 +73,19 @@
   const maxTilt = 14, maxShift = 18, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   let tRX = 0, tRY = 0, tTX = 0, tTY = 0, cRX = 0, cRY = 0, cTX = 0, cTY = 0;
   const mouse = { nx: 0, ny: 0 };
+  let settled = false;
   function animateTilt() {
-    const e = .1;
+    requestAnimationFrame(animateTilt);
+    const e = .1, moving = Math.abs(tRX - cRX) + Math.abs(tRY - cRY) + Math.abs(tTX - cTX) + Math.abs(tTY - cTY) > .01;
+    // offscreen or at rest: nothing to write (this rewrote 10 transforms every frame for the whole visit)
+    if (!heroOn || (!moving && settled)) return;
+    settled = !moving;
     cRX += (tRX - cRX) * e; cRY += (tRY - cRY) * e; cTX += (tTX - cTX) * e; cTY += (tTY - cTY) * e;
     layer.style.transform = `rotateX(${cRX}deg) rotateY(${cRY}deg) translate3d(${cTX}px, ${cTY}px, 0)`;
     edgeItems.forEach(el => {
       const d = el.dataset, drift = +d.drift;
       el.style.transform = `translate3d(${-tTX * .35 * drift + +d.tx}px, ${-tTY * .35 * drift + +d.ty}px, ${d.z}px) rotateX(${d.rx}deg) rotateY(${d.ry}deg) rotateZ(${d.rz}deg)`;
     });
-    requestAnimationFrame(animateTilt);
   }
   function onMove(e) {
     const r = section.getBoundingClientRect(), nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = ((e.clientY - r.top) / r.height) * 2 - 1;
@@ -142,7 +147,7 @@
     // video: grows 1.176 per viewport of scroll once its top passes 1.276 vh, capped at 1.9
     const vt = (vTop - y) / vh; vbox.style.setProperty('--scale', (1 + clamp((1.276 - vt) * 1.176, 0, .9)).toFixed(4));
   }
-  if (!reduce) { measure(); scaleFx(); addEventListener('scroll', () => requestAnimationFrame(scaleFx), { passive: true }); addEventListener('resize', () => { measure(); scaleFx(); }); addEventListener('load', () => { measure(); scaleFx(); }); }
+  if (!reduce) { measure(); scaleFx(); addEventListener('scroll', onFrame(scaleFx), { passive: true }); addEventListener('resize', () => { measure(); scaleFx(); }); addEventListener('load', () => { measure(); scaleFx(); }); }
 
   /* ---------- marquee: shift by the exact width of one group ---------- */
   const track = document.getElementById('mxqTrack');
@@ -163,32 +168,42 @@
       lr.appendChild(w);
     });
     lr.setAttribute('aria-label', text);
+    letters.forEach(s => { s.style.color = '#6b6b6b'; });
+    let shown = 0; // only recolor the letters that crossed since the last frame
     const upd = () => {
       const r = lr.getBoundingClientRect(), vh = innerHeight, startY = vh * .7, endY = startY - vh * .45;
       const filled = Math.floor(clamp((startY - r.top) / (startY - endY), 0, 1) * letters.length);
-      letters.forEach((s, i) => { s.style.color = i < filled ? '#fff' : '#6b6b6b'; });
+      for (let i = Math.min(filled, shown); i < Math.max(filled, shown); i++) letters[i].style.color = i < filled ? '#fff' : '#6b6b6b';
+      shown = filled;
     };
-    addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); upd();
+    addEventListener('scroll', onFrame(upd), { passive: true }); addEventListener('resize', upd); upd();
   }
 
   /* ---------- sticky cards ---------- */
   const cards = [...document.querySelectorAll('.sticky-cards .sticky-card')];
   const TOP_OFFSET = 100, SCALE_TO = .58, OPACITY_TO = .1, STICKY_BOOST = 2.2, lerp = (a, b, t) => a + (b - a) * t, easeOut = t => 1 - Math.pow(1 - t, 3);
+  const covered = new WeakSet();
+  let ticking = false;
   function stick() {
-    const vh = innerHeight;
+    ticking = false;
+    const vh = innerHeight, startPos = vh / 2 + 40, endPos = TOP_OFFSET - vh;
+    // read every rect first, then write: interleaving forced a layout per card per frame
+    const rs = cards.map(el => el.getBoundingClientRect());
     cards.forEach((el, idx) => {
       if (idx === cards.length - 1) { el.style.transform = 'none'; el.style.opacity = '1'; return; }
-      const r = el.getBoundingClientRect(), startPos = vh / 2 + 40, endPos = TOP_OFFSET - vh;
-      const t = clamp((r.top + r.height / 2 - startPos) / (endPos - startPos), 0, 1);
+      const r = rs[idx], t = clamp((r.top + r.height / 2 - startPos) / (endPos - startPos), 0, 1);
       const te = clamp(Math.pow(easeOut(t), 1 / STICKY_BOOST), 0, 1), tf = clamp((te - .4) / .6, 0, 1);
       el.style.transform = `scale(${lerp(1, SCALE_TO, te) * (1 - idx * .01)})`; el.style.opacity = lerp(1, OPACITY_TO, tf);
+      // a card mostly covered by the next one stops decoding its video
+      const v = el.querySelector('video'), hide = te > .35;
+      if (v && hide !== covered.has(v)) { if (hide) { covered.add(v); v.pause(); } else { covered.delete(v); if (v.src) v.play().catch(() => {}); } }
     });
   }
-  if (!reduce && innerWidth > 767) { addEventListener('scroll', () => requestAnimationFrame(stick), { passive: true }); addEventListener('resize', stick); stick(); }
+  if (!reduce && innerWidth > 767) { addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(stick); } }, { passive: true }); addEventListener('resize', stick); stick(); }
 
   /* ---------- videos: load + play only while on screen ---------- */
   const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
-    if (isIntersecting) { if (!v.src) { v.src = v.dataset.src; } v.play().catch(() => {}); } else v.pause();
+    if (isIntersecting) { if (!v.src) { v.src = v.dataset.src; } if (!covered.has(v)) v.play().catch(() => {}); } else v.pause();
   }), { rootMargin: '200px 0px' });
   document.querySelectorAll('video[data-src]').forEach(v => io.observe(v));
 

@@ -36,19 +36,39 @@
     <div class="app-nav__right">
       <a href="#" class="app-link app-nav__sign-in" data-roll data-phone hidden>Call</a>
       <a href="https://ig.me/m/diamondtalkonly" target="_blank" rel="noopener" class="app-button app-button--primary app-button--s"><span class="app-button__skin" aria-hidden="true"></span><span class="app-button__frame"><span class="app-button__content"><span class="app-button__arrow-start" aria-hidden="true"></span><span class="app-button__label">DM to order</span><span class="app-button__arrow-end" aria-hidden="true"></span></span></span></a>
+      <button type="button" class="app-nav__menu" aria-expanded="false" aria-controls="m-menu"><span class="app-nav__menu-label">Menu</span><span class="app-nav__menu-icon" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </div>
+  <div class="m-menu" id="m-menu" hidden>
+    <nav class="m-menu__links" aria-label="Menu">
+      <a href="/" class="m-menu__link"><small>00</small>Home</a>
+      <a href="/showroom/" class="m-menu__link"><small>01</small>Showroom</a>
+      <a href="/custom/" class="m-menu__link"><small>02</small>Custom</a>
+      <a href="/family/" class="m-menu__link"><small>03</small>Family</a>
+      <a href="/contact/" class="m-menu__link"><small>04</small>Contact</a>
+    </nav>
+    <div class="m-menu__foot"><a href="https://www.instagram.com/diamondtalkonly/" target="_blank" rel="noopener">@diamondtalkonly</a><span>Miami, Florida</span></div>
+  </div>
+  <script>(() => { const h = document.currentScript.closest('header'), b = h.querySelector('.app-nav__menu'), m = h.querySelector('.m-menu');
+    const set = open => { b.setAttribute('aria-expanded', open); h.classList.toggle('is-menu', open); document.documentElement.classList.toggle('menu-lock', open);
+      if (open) { m.hidden = false; requestAnimationFrame(() => m.classList.add('is-open')); window.__lenis && window.__lenis.stop(); }
+      else { m.classList.remove('is-open'); setTimeout(() => { if (!m.classList.contains('is-open')) m.hidden = true; }, 450); window.__lenis && window.__lenis.start(); } };
+    b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+    m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && h.classList.contains('is-menu')) { set(false); b.focus(); } });
+    const here = location.pathname.split('/')[1]; m.querySelectorAll('a').forEach(a => { if (a.getAttribute('href').split('/')[1] === here) a.setAttribute('aria-current', 'page'); });
+  })();</script>
 </header>
 
 <main class="sr">
   <div id="stage">
     <section id="hero" aria-label="Diamond Talk showroom">
       <div class="wall" aria-hidden="true">
-        <div class="wall__col"><video data-src="/assets/video/w1-ap-gold.mp4" poster="/assets/img/reels/w1-ap-gold.jpg" muted loop playsinline></video></div>
-        <div class="wall__col"><video data-src="/assets/video/w2-rose-cuban.mp4" poster="/assets/img/reels/w2-rose-cuban.jpg" muted loop playsinline></video></div>
-        <div class="wall__col wall__col--c"><video data-src="/assets/video/w3-daydate-white.mp4" poster="/assets/img/reels/w3-daydate-white.jpg" muted loop playsinline></video></div>
-        <div class="wall__col"><video data-src="/assets/video/w4-ap-skeleton.mp4" poster="/assets/img/reels/w4-ap-skeleton.jpg" muted loop playsinline></video></div>
-        <div class="wall__col"><video data-src="/assets/video/w5-iced-square.mp4" poster="/assets/img/reels/w5-iced-square.jpg" muted loop playsinline></video></div>
+        <div class="wall__col"><video data-src="/assets/video/w1-ap-gold-card.mp4" poster="/assets/img/reels/w1-ap-gold.jpg" muted loop playsinline></video></div>
+        <div class="wall__col"><video data-src="/assets/video/w2-rose-cuban-card.mp4" poster="/assets/img/reels/w2-rose-cuban.jpg" muted loop playsinline></video></div>
+        <div class="wall__col wall__col--c"><video data-src="/assets/video/w3-daydate-white-card.mp4" poster="/assets/img/reels/w3-daydate-white.jpg" muted loop playsinline></video></div>
+        <div class="wall__col"><video data-src="/assets/video/w4-ap-skeleton-card.mp4" poster="/assets/img/reels/w4-ap-skeleton.jpg" muted loop playsinline></video></div>
+        <div class="wall__col"><video data-src="/assets/video/w5-iced-square-card.mp4" poster="/assets/img/reels/w5-iced-square.jpg" muted loop playsinline></video></div>
       </div>
       <div class="lockup">
         <p class="kicker"><span class="mask"><span>Showroom</span></span></p>

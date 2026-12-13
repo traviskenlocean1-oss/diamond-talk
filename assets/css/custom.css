@@ -108,3 +108,4 @@ body.custom { background: #0d0d0d; color: #fff; }
   .cu-ready__img img { height: 320px; }
 }
 @media (prefers-reduced-motion: reduce) { .poc-tilt-layer { transition: none; } .mxq-track { animation: none; } .cu-word, .cu-vid { transform: none; } }
+.cu-word, .cu-vid { will-change: transform; } /* both scale on every scroll frame */

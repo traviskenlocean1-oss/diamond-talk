@@ -59,3 +59,32 @@ body{font-family:var(--mono);font-weight:400;font-size:.8125rem;line-height:1.35
 .start__title{font-size:4rem}
 @media (width<=1024px){.hero__title{font-size:3.3rem}.start__title{font-size:3.2rem}}
 @media (width<=640px){.hero__title{font-size:2.3rem}.start__title{font-size:2.1rem}.app-footer__line{font-size:1.3rem}}
+
+/* ---------- phone/tablet menu (nav links hide at <=1024px) ---------- */
+.app-nav__menu { display: none; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(255,255,255,.06); color: #fff; font: 700 12px/1 var(--font-sans, Inter, sans-serif); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.app-nav__menu-icon { position: relative; width: 16px; height: 10px; }
+.app-nav__menu-icon i { position: absolute; left: 0; width: 100%; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform .45s cubic-bezier(.22,1,.36,1), top .45s cubic-bezier(.22,1,.36,1); }
+.app-nav__menu-icon i:first-child { top: 1px; } .app-nav__menu-icon i:last-child { top: 7.5px; }
+.is-menu .app-nav__menu-icon i:first-child { top: 4.25px; transform: rotate(45deg); }
+.is-menu .app-nav__menu-icon i:last-child { top: 4.25px; transform: rotate(-45deg); }
+.m-menu { position: fixed; inset: 0; z-index: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 40px; padding: 120px 24px max(28px, env(safe-area-inset-bottom)); background: #050505; opacity: 0; transition: opacity .4s ease; }
+.m-menu.is-open { opacity: 1; }
+.m-menu__links { display: flex; flex-direction: column; }
+.m-menu__link { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); color: #fff; text-decoration: none; font-family: 'Krona One', sans-serif; font-size: clamp(30px, 9vw, 52px); line-height: 1.1; text-transform: uppercase; opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1), color .2s; }
+.m-menu__link small { font: 500 11px/1 'Geist Mono', monospace; color: rgba(255,255,255,.45); letter-spacing: .04em; }
+.m-menu__link[aria-current="page"] { color: #f4ebb5; }
+.m-menu.is-open .m-menu__link { opacity: 1; transform: none; }
+.m-menu.is-open .m-menu__link:nth-child(2) { transition-delay: .04s; } .m-menu.is-open .m-menu__link:nth-child(3) { transition-delay: .08s; }
+.m-menu.is-open .m-menu__link:nth-child(4) { transition-delay: .12s; } .m-menu.is-open .m-menu__link:nth-child(5) { transition-delay: .16s; }
+.m-menu__foot { display: flex; justify-content: space-between; font: 500 12px/1.4 'Geist Mono', monospace; color: rgba(255,255,255,.55); }
+.m-menu__foot a { color: #fff; }
+html.menu-lock, html.menu-lock body { overflow: hidden; }
+@media (width <= 1024px) { .app-nav__menu { display: inline-flex; } }
+@media (width <= 350px) { .app-nav__menu { padding: 0 13px; } .app-nav__menu-label { display: none; } }
+@media (prefers-reduced-motion: reduce) { .m-menu, .m-menu__link, .app-nav__menu-icon i { transition: none; } }
+
+/* phone home hero: the intro lines sat on top of the flying card wall and were hard to read */
+@media (width <= 640px) {
+  .hero { z-index: 30; pointer-events: none; } .hero a { pointer-events: auto; } .hero__texts { position: relative; z-index: 2; }
+  .hero__texts::before { content: ''; position: absolute; inset: -56px -24px -32px; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.92) 0, rgba(0,0,0,.78) 55%, rgba(0,0,0,0) 100%); }
+}

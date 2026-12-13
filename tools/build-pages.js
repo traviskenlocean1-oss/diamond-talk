@@ -7,7 +7,7 @@ const { ROOT, BASE, DM, esc, header, footer, head, scripts } = require('./site-p
 const out = (rel, html) => { const f = path.join(ROOT, rel, 'index.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); console.log(rel, html.length); };
 const org = { '@type': 'JewelryStore', name: 'Diamond Talk', url: BASE + '/', address: { '@type': 'PostalAddress', addressLocality: 'Miami', addressRegion: 'FL', addressCountry: 'US' }, sameAs: ['https://www.instagram.com/diamondtalkonly/'] };
 const btn = (words, cls = '') => `<span class="primary-btn ${cls}"><span class="text">${words.map(w => `<span>${w}</span>`).join('')}</span><span class="clone" aria-hidden="true">${words.map(w => `<span>${w}</span>`).join('')}</span></span>`;
-const vid = (id, cls = '') => `<video class="${cls}" data-src="/assets/video/${id}.mp4" poster="/assets/img/reels/${id}.jpg" muted loop playsinline preload="none"></video>`;
+const vid = (id, cls = '', card = false) => `<video class="${cls}" data-src="/assets/video/${id}${card ? '-card' : ''}.mp4" poster="/assets/img/reels/${id}.jpg" muted loop playsinline preload="none"></video>`;
 
 /* ---------------------------------------------------------------- custom */
 const steps = [
@@ -52,7 +52,7 @@ ${header}
 </section>
 
 <section class="sticky-cards" aria-label="How a custom piece gets made"><div class="sticky-cards__in">${steps.map(([id, h, sub, p], i) => `
-  <article class="sticky-card"><div class="sticky-card__media">${vid(id)}</div>
+  <article class="sticky-card"><div class="sticky-card__media">${vid(id, '', true)}</div>
     <div class="sticky-card__text"><span class="sticky-card__n">0${i + 1}</span><h3>${h}</h3><div class="sticky-card__sub"><p class="sticky-card__lead">${sub}</p><p class="sticky-card__p">${p}</p></div></div></article>`).join('')}
 </div></section>
 

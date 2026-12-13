@@ -69,7 +69,8 @@ body.contact { background: #000; color: #fff; }
 }
 @media (max-width: 860px) {
   .ct-wrap { flex-direction: column; align-items: stretch; padding-top: 110px; gap: 32px; }
-  .ct-boite { width: 100%; }
+  .ct-boite { width: 100%; height: auto; min-height: 380px; }
+  .ct-choix { margin-top: 8px; }
   .ct-shade { background: linear-gradient(180deg, rgba(0, 0, 0, .6), rgba(0, 0, 0, .8)); }
 }
 @media (prefers-reduced-motion: reduce) { .ct-pas, .ct-pas-g, .ct-fondu { animation: none; } .ct-tuile:active { transform: none; } }
