@@ -57,14 +57,13 @@ const HERO_M = [ // phone: headline lines at the top left and right, intro lines
   [.42, .48, 140, 30, -.1, -.03, 'watchhd-05'],
   [.86, .55, 90, -100, -.3, -.04, 'bracelets-02'],
 ];
-// pointer tilt, after Disrupt: the whole set turns toward the cursor (or a dragging finger) and eases back
+// pointer tilt, after Disrupt: the whole set turns toward the cursor and eases back (mouse only: on a phone every
+// scroll swipe is a touch move, and following it made the cards twitch while scrolling, Travis 12-13)
 const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const aim = (cx, cy) => { if (scrollY > innerHeight * .6) return; tilt.tx = clamp(cx / innerWidth * 2 - 1, -1, 1); tilt.ty = clamp(cy / innerHeight * 2 - 1, -1, 1); };
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim(e.clientX, e.clientY); }, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => { tilt.tx = tilt.ty = 0; });
-  addEventListener('touchmove', e => { const p = e.touches[0]; if (p) aim(p.clientX, p.clientY); }, { passive: true });
-  addEventListener('touchend', () => { tilt.tx = tilt.ty = 0; }, { passive: true });
 }
 const N = 84, CW = 112, CH = CW * 4 / 3;
 
@@ -76,10 +75,11 @@ const CYL = 1.4, CYL_OUT = 2.25, WIDE = 2.7, WALL_IN = 3.9, WALL_OUT = 5.3, CAT0
 const WALL_DRIFT = 63; // px the wall slides over its hold (same distance as before, covered in less scroll)
 // phones: a category every screen instead of 1.29 (flick scrolling, get to the point; morph length unchanged)
 const SMALL = matchMedia('(max-width: 640px)').matches;
-const C0 = CAT0 + .79, STEP = SMALL ? 1 : 1.293, ITEMS = 7;
+// phones (Travis 12-13): every category uses the tennis grid and gets half a screen, so the list moves on quickly
+const C0 = CAT0 + .79, STEP = SMALL ? .5 : 1.293, ITEMS = 7, MORPH = SMALL ? .3 : .62;
 const STOPS = [[0, 'scatter'], [.36, 'scatter'], [CYL, 'cyl'], [CYL_OUT, 'cyl'], [WIDE, 'wide'], [WALL_IN, 'wall'], [WALL_OUT, 'wall'], [WALL_OUT + .71, 'ribbon'], [CAT0, 'cat0']];
 // morph between categories over .6 of a screen (was .4: cards crossed too fast and read as a jump, Travis 12-12)
-for (let k = 1; k < ITEMS; k++) STOPS.push([C0 + STEP * k + .02, 'cat' + (k - 1)], [C0 + STEP * k + .62, 'cat' + k]);
+for (let k = 1; k < ITEMS; k++) STOPS.push([C0 + STEP * k + .02, 'cat' + (k - 1)], [C0 + STEP * k + MORPH, 'cat' + k]);
 const STORY_END = C0 + STEP * ITEMS, RIDE = [STORY_END + .15, STORY_END + 2.55];
 STOPS.push([STORY_END + .05, 'cat6'], [STORY_END + .7, 'deck']);
 document.querySelector('.story').style.setProperty('--pinned', (RIDE[1] + 1.01).toFixed(2));
@@ -91,13 +91,15 @@ renderer.setClearColor(0, 0);
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(30, 1, 10, 6000);
-let W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio, 2);
+const stageEl = document.querySelector('.story__stage');
+let W = innerWidth, H = stageEl.clientHeight || innerHeight, DPR = Math.min(devicePixelRatio, 2);
 const box = { wall: { x: 0, y: 0, w: 0, h: 0, clip: [0, 0, 1e6, 1e6] }, cards: { x: 0, y: 0, w: 0, h: 0, clip: [0, 0, 1e6, 1e6] } };
 let phone = false;
 const rectBox = r => ({ x: r.left + r.width / 2 - W / 2, y: H / 2 - (r.top + r.height / 2), w: r.width, h: r.height, clip: [r.left * DPR, (H - r.bottom) * DPR, r.right * DPR, (H - r.top) * DPR] });
 
 function measure() {
-  W = innerWidth; H = innerHeight; DPR = Math.min(devicePixelRatio, 2);
+  // H is the pinned stage (100svh), steady while a phone's address bar slides; phones draw at 1.5x for speed
+  W = innerWidth; H = stageEl.clientHeight || innerHeight; DPR = Math.min(devicePixelRatio, W <= 640 ? 1.5 : 2);
   renderer.setPixelRatio(DPR); renderer.setSize(W, H, false);
   camera.aspect = W / H; camera.position.set(0, 0, (H / 2) / Math.tan(THREE.MathUtils.degToRad(15))); camera.updateProjectionMatrix();
   phone = W <= 640 && W / H <= 1;
@@ -202,6 +204,21 @@ F.deck = (i, c, t, P) => {
 // categories (Premotio order: carousel, ring wheel, grid, roll, field, reveal, trail) on the cards panel
 function hide(o) { o.o = 0; o.s *= .6; return o; }
 function catTex(k, j) { const l = CATS[k]; return texIndex(l[j % l.length]); }
+// grid photos: the columns wrap around, so a plain i % length put the same photo beside itself; hand them out so
+// no card touches its own twin (above/below, beside, or across the half-row offset of the odd columns)
+const gridMemo = {};
+function gridTex(k, rows, cols) {
+  const key = k + ':' + rows + ':' + cols; if (gridMemo[key]) return gridMemo[key];
+  const l = CATS[k], A = []; let p = 0;
+  for (let i = 0; i < rows * cols; i++) {
+    const r = Math.floor(i / cols), c = i % cols, nb = [], d = c % 2 ? 1 : -1;
+    const add = (rr, cc) => { if (cc < 0 || cc >= cols) return; const j = (((rr % rows) + rows) % rows) * cols + cc; if (j < i) nb.push(A[j]); };
+    add(r - 1, c); add(r + 1, c); add(r, c - 1); add(r, c + 1); add(r + d, c - 1); add(r + d, c + 1);
+    for (let n = 0; n < l.length && nb.includes(l[p % l.length]); n++) p++;
+    A.push(l[p % l.length]); p++;
+  }
+  return (gridMemo[key] = A.map(texIndex));
+}
 const CATF = [
   (i, c, t, P, k) => { const PH = box.cards.h; // carousel: outside of a turning drum (front card nearest, sides curve away; Travis 12-12)
     const o = S(), M = 14; if (i >= M) return hide(F.scatter(i, c, t, P)); // 14 = 2 x the 7 chain photos, so no photo shows twice at once
@@ -222,7 +239,7 @@ const CATF = [
     if (i >= cols * rows) return hide(F.scatter(i, c, t, P));
     const col = i % cols, row = Math.floor(i / cols), span = rows * ph;
     const yy = ((row * ph + t * 28 * (col % 2 ? 1.25 : 1) + (col % 2) * ph * .5) % span + span) % span - span / 2;
-    o.x = box.cards.x + (col - .55) * (CW * s + 16); o.y = yy; o.s = s; o.tex = catTex(k, i); o.clip = 2; return o;
+    o.x = box.cards.x + (col - .55) * (CW * s + 16); o.y = yy; o.s = s; o.tex = gridTex(k, rows, cols)[i]; o.clip = 2; return o;
   },
   (i, c, t, P, k) => { const PH = box.cards.h; // roll: drum of tall cards turning on the x axis
     const o = S(), M = 6; if (i >= M) return hide(F.scatter(i, c, t, P));
@@ -249,7 +266,7 @@ const CATF = [
     o.ry = Math.cos(q * Math.PI * 2) * .5; o.rz = Math.sin(q * Math.PI * 2) * .25; o.s = .95; o.tex = catTex(k, i); o.clip = 2; return o;
   },
 ];
-for (let k = 0; k < ITEMS; k++) F['cat' + k] = (i, c, t, P) => { const o = CATF[k](i, c, t, P, k); if (o.clip === 2) o.y += box.cards.y; return o; };
+for (let k = 0; k < ITEMS; k++) F['cat' + k] = (i, c, t, P) => { const o = (SMALL ? CATF[2] : CATF[k])(i, c, t, P, k); if (o.clip === 2) o.y += box.cards.y; return o; };
 
 // ---------- DOM: split text into chars (premotio reveal-word / reveal-char) ----------
 function split(el) {
@@ -307,7 +324,7 @@ function setActive(k) {
   arrow.style.transform = `translateY(${items[k].offsetTop}px)`;
   rows.style.transform = phone ? `translateY(${-items[Math.max(0, k - 1)].offsetTop}px)` : 'none';
 }
-items.forEach((li, k) => li.querySelector('button').addEventListener('click', () => lenis.scrollTo((C0 + STEP * k + .8) * H)));
+items.forEach((li, k) => li.querySelector('button').addEventListener('click', () => lenis.scrollTo((C0 + STEP * k + MORPH + .05) * H)));
 
 // ruler (premotio app-ruler: tick marks along the list, the active band darker)
 const ruler = document.querySelector('.app-ruler__canvas');
@@ -341,6 +358,7 @@ function stateAt(P) {
 function frame(now) {
   lenis.raf(now);
   const t = clock.getElapsedTime(), P = scrollY / H;
+  if (P > RIDE[1] + 1.1) { requestAnimationFrame(frame); return; } // story stage scrolled off: nothing to draw
   tilt.x += (tilt.tx - tilt.x) * .08; tilt.y += (tilt.ty - tilt.y) * .08;
   const st = stateAt(P);
 
@@ -398,7 +416,8 @@ function frame(now) {
 }
 let sceneFade = 1;
 measure();
-addEventListener('resize', () => { measure(); active = -1; });
+let seen = W + 'x' + H; // only a real size change re-measures (not the address bar)
+addEventListener('resize', () => { const now = innerWidth + 'x' + stageEl.clientHeight; if (now === seen) return; seen = now; measure(); active = -1; });
 document.fonts.ready.then(() => { measure(); active = -1; });
 requestAnimationFrame(frame);
 window.__dt = { lenis, stops: STOPS, C0, STEP };
