@@ -1,83 +1,74 @@
 /* Diamond Talk brand layer, loaded after each page's cloned CSS.
-   Type (Travis left the pick to Claude, 12-12; options compared at /type/):
-     --display / --grotesk-ext  Krona One: wide and geometric, drawn from the same shapes as the DT logo
-     --grotesk                  Inter 400-800: labels, buttons, running text
-     --mono                     Geist Mono: small details and metadata
-   Krona One ships one weight; font-synthesis is off so the 600/900 weights the cloned CSS asks
-   for never get faked bold, and font-stretch is ignored (Krona is wide on its own).
-   Colour = black with Belooussoff's cream #faf7f2 as the light and champagne gold as the accent. */
+   12-13 redesign (Travis + a friend: "cleaner, presidential, less loud", white page, black words).
+   Type follows what the top houses actually run (pulled live 12-13): Harry Winston = Williams Caslon,
+   De Beers = Didot + Futura, Graff = Chronicle + Optima, Chopard = Walbaum. Free equivalents:
+     --display  Libre Caslon Display: headlines, sentence case, never bold, never italic
+     --grotesk  Jost (Futura's shapes): nav, buttons, labels in small tracked capitals, and running text
+   Colour = white page, near-black ink, a warm stone for quiet surfaces, one muted gold for small details. */
 :root{
-  --display:"Krona One","Archivo",Impact,sans-serif;
-  --grotesk:"Inter","Archivo",system-ui,sans-serif;
-  --grotesk-ext:"Krona One","Archivo",Inter,sans-serif;
-  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
-  --font-sans:var(--mono);--font-word:var(--display);
-  --cream:#faf7f2;--ink:#242424;
-  --bg:#000;--fg:var(--cream);--glass:rgba(18,18,18,.55);--hairline:rgba(250,247,242,.14);--on-fg:#000;--scrim:rgba(255,255,255,.18);
-  --inverse-bg:#0d0d0d;--inverse-fg:var(--cream);--inverse-muted:#8d8a85;
+  --display:"Libre Caslon Display","Times New Roman",Georgia,serif;
+  --grotesk:"Jost","Helvetica Neue",Arial,sans-serif;
+  --grotesk-ext:var(--display);
+  --mono:var(--grotesk);
+  --font-sans:var(--grotesk);--font-word:var(--display);
+  --paper:#ffffff;--stone:#f4f2ee;--ink:#141414;--ink-soft:#5f5b55;--line:rgba(20,20,20,.12);--gold:#94743a;
+  --cream:var(--stone);
+  --bg:var(--paper);--fg:var(--ink);--glass:rgba(255,255,255,.78);--hairline:rgba(20,20,20,.1);--on-fg:#fff;--scrim:rgba(255,255,255,.14);
+  --inverse-bg:var(--stone);--inverse-fg:var(--ink);--inverse-muted:#7a766f;
+  --track:.16em;
 }
 html{font-synthesis:none}
-body{font-family:var(--mono);font-weight:400;font-size:.8125rem;line-height:1.35;letter-spacing:-.005em}
+body{font-family:var(--grotesk);font-weight:400;font-size:.9375rem;line-height:1.5;letter-spacing:0;color:var(--ink);background:var(--paper)}
+::selection{background:var(--ink);color:#fff}
 
-/* display headlines (Belooussoff #hero h1 / .t-display) */
-.hero__title,.library__title,.categories__body,.shortcut__title,.start__title,.d-display{
-  font-family:var(--display);font-weight:600;font-stretch:125%;text-transform:uppercase;letter-spacing:0;line-height:.86}
-.hero__title{font-size:4.6rem}
-.hero__title-group-2{width:auto}
-.library__title{font-size:4.6rem;max-width:none}
-.categories__body{font-size:clamp(2.6rem,(100svh - 3.25rem)/8.2,4.4rem)}
-.categories__items{gap:.16em}
-.shortcut__title{font-size:5.4rem}
-.start__title{font-size:4.2rem;width:min(60rem,100%)}
-.app-footer__line{font-family:var(--grotesk-ext);font-stretch:125%;font-weight:500;text-transform:uppercase;font-size:2.4rem;line-height:.95}
-@media (width<=1024px){.hero__title,.library__title{font-size:3.6rem}.shortcut__title,.start__title{font-size:3.4rem}}
-@media (width<=640px){.hero__title,.library__title{font-size:2.55rem}.shortcut__title{font-size:2.6rem}.start__title{font-size:2.4rem}.app-footer__line{font-size:1.6rem}}
-@media (width<=640px) and (aspect-ratio<=1){.categories__body{font-size:2.3rem}}
+/* headlines: classic serif, sentence case, quiet */
+.hero__title,.library__title,.categories__body,.shortcut__title,.start__title,.d-display,.t-display,.t-heading{
+  font-family:var(--display);font-weight:400;font-stretch:normal;text-transform:none;letter-spacing:-.015em;line-height:.98;-webkit-text-stroke:0}
+.hero__title{font-size:6.4rem}
+.hero__title-group-2{width:auto;white-space:nowrap}
+.library__title{font-size:5.6rem;max-width:none}
+.categories__body{font-size:clamp(2.4rem,(100svh - 3.25rem)/8.8,4.4rem);line-height:.94}
+.categories__items{gap:.12em}
+.shortcut__title{font-size:6rem}
+.start__title{font-size:5rem;width:min(60rem,100%)}
+.app-footer__line{font-family:var(--display);font-weight:400;text-transform:none;font-size:2.6rem;line-height:1;letter-spacing:-.01em}
+@media (width<=1024px){.hero__title,.library__title{font-size:4.4rem}.shortcut__title,.start__title{font-size:3.8rem}}
+@media (width<=640px){.hero__title,.library__title{font-size:3.2rem}.shortcut__title{font-size:3.2rem}.start__title{font-size:2.8rem}.app-footer__line{font-size:1.9rem}}
+@media (width<=640px) and (aspect-ratio<=1){.categories__body{font-size:2.6rem}}
 
-/* running text (Belooussoff body / .t-mono) */
-.hero__texts,.library__copy,.start__text,.app-footer__mail,.app-footer__small,.app-footer__credit,.app-footer__hint{font-family:var(--mono);font-weight:400;font-size:.8125rem;line-height:1.35}
+/* running text */
+.hero__texts,.library__copy,.start__text,.app-footer__mail,.app-footer__small,.app-footer__credit,.app-footer__hint{font-family:var(--grotesk);font-weight:400;font-size:.9375rem;line-height:1.5}
 
-/* nav, buttons, labels (Belooussoff .t-cta / header) */
-.app-nav__link,.app-nav__sign-in,.app-button--s,.app-button--m,.app-button--l,.app-footer__link,.app-footer__title,.d-cta{
-  font-family:var(--grotesk);font-weight:900;text-transform:uppercase;font-size:.75rem;letter-spacing:-.002em;-webkit-text-stroke:.032em currentColor}
-.app-button--l{font-size:.8125rem}
-.app-footer__title{-webkit-text-stroke:0;font-weight:700;color:var(--inverse-muted)}
-.logo-wordmark{font-family:var(--display);font-stretch:125%;font-weight:800}
-.logo-mark{filter:invert(1)}
-.app-footer__wordmark text{font-family:var(--display);font-stretch:125%;font-weight:800}
-.app-footer{border-top:1px solid var(--hairline)}
-.d-mono{font-family:var(--mono);font-weight:400;font-size:.75rem}
-/* blend layers need the light colour on a black page */
-.shortcut{color:var(--cream)}
-.start{--on-media:var(--cream)}
-
-/* Krona One: letterspacing a hair tighter, no fake stroke weight on headings */
-.t-display,.t-heading,.hero__title,.library__title,.categories__body,.shortcut__title,.start__title,.d-display,.logo-wordmark,.app-footer__line,.app-footer__wordmark text{letter-spacing:-.025em;-webkit-text-stroke:0}
-.t-cta,.app-nav__link,.app-nav__sign-in,.app-nav__col,.app-button--s,.app-button--m,.app-button--l,.app-footer__link,.d-cta{font-weight:800;-webkit-text-stroke:0;letter-spacing:.01em}
-/* Krona One runs ~8% wider than Archivo: sizes re-fit from measured overflow */
-.hero__title{font-size:4.2rem}.hero__title-group-2{white-space:nowrap}
-.start__title{font-size:4rem}
-@media (width<=1024px){.hero__title{font-size:3.3rem}.start__title{font-size:3.2rem}}
-@media (width<=640px){.hero__title{font-size:2.3rem}.start__title{font-size:2.1rem}.app-footer__line{font-size:1.3rem}}
+/* nav, buttons, labels: small tracked capitals (Graff / Harry Winston / De Beers) */
+.app-nav__link,.app-nav__sign-in,.app-nav__col,.app-button--s,.app-button--m,.app-button--l,.app-footer__link,.app-footer__title,.d-cta,.t-cta{
+  font-family:var(--grotesk);font-weight:500;text-transform:uppercase;font-size:.72rem;letter-spacing:var(--track);-webkit-text-stroke:0}
+.app-button--l{font-size:.78rem}
+.app-footer__title{color:var(--inverse-muted)}
+.logo-wordmark{font-family:var(--grotesk);font-weight:500;font-stretch:normal;letter-spacing:.28em;font-size:.78rem}
+.app-footer__wordmark text{font-family:var(--grotesk);font-stretch:normal;font-weight:400;letter-spacing:.12em}
+.app-footer{border-top:1px solid var(--line)}
+.d-mono,.t-mono{font-family:var(--grotesk);font-weight:400;font-size:.78rem;letter-spacing:.04em}
+.app-nav__bar{box-shadow:0 1px 0 rgba(20,20,20,.04)}
+.app-button__arrow-end,.app-button__arrow-start{font-size:.85rem}
 
 /* ---------- phone/tablet menu (nav links hide at <=1024px) ---------- */
-.app-nav__menu { display: none; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(255,255,255,.06); color: #fff; font: 700 12px/1 var(--font-sans, Inter, sans-serif); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.app-nav__menu { display: none; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 18px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: 500 11px/1 var(--grotesk); letter-spacing: var(--track); text-transform: uppercase; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .app-nav__menu-icon { position: relative; width: 16px; height: 10px; }
 .app-nav__menu-icon i { position: absolute; left: 0; width: 100%; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform .45s cubic-bezier(.22,1,.36,1), top .45s cubic-bezier(.22,1,.36,1); }
 .app-nav__menu-icon i:first-child { top: 1px; } .app-nav__menu-icon i:last-child { top: 7.5px; }
 .is-menu .app-nav__menu-icon i:first-child { top: 4.25px; transform: rotate(45deg); }
 .is-menu .app-nav__menu-icon i:last-child { top: 4.25px; transform: rotate(-45deg); }
-.m-menu { position: fixed; inset: 0; z-index: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 40px; padding: 120px 24px max(28px, env(safe-area-inset-bottom)); background: #050505; opacity: 0; transition: opacity .4s ease; }
+.m-menu { position: fixed; inset: 0; z-index: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 40px; padding: 120px 24px max(28px, env(safe-area-inset-bottom)); background: var(--paper); opacity: 0; transition: opacity .4s ease; }
 .m-menu.is-open { opacity: 1; }
 .m-menu__links { display: flex; flex-direction: column; }
-.m-menu__link { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); color: #fff; text-decoration: none; font-family: 'Krona One', sans-serif; font-size: clamp(30px, 9vw, 52px); line-height: 1.1; text-transform: uppercase; opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1), color .2s; }
-.m-menu__link small { font: 500 11px/1 'Geist Mono', monospace; color: rgba(255,255,255,.45); letter-spacing: .04em; }
-.m-menu__link[aria-current="page"] { color: #f4ebb5; }
+.m-menu__link { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-family: var(--display); font-size: clamp(34px, 10vw, 58px); line-height: 1.1; opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1), color .2s; }
+.m-menu__link small { font: 500 11px/1 var(--grotesk); color: var(--ink-soft); letter-spacing: var(--track); }
+.m-menu__link[aria-current="page"] { color: var(--gold); }
 .m-menu.is-open .m-menu__link { opacity: 1; transform: none; }
 .m-menu.is-open .m-menu__link:nth-child(2) { transition-delay: .04s; } .m-menu.is-open .m-menu__link:nth-child(3) { transition-delay: .08s; }
 .m-menu.is-open .m-menu__link:nth-child(4) { transition-delay: .12s; } .m-menu.is-open .m-menu__link:nth-child(5) { transition-delay: .16s; }
-.m-menu__foot { display: flex; justify-content: space-between; font: 500 12px/1.4 'Geist Mono', monospace; color: rgba(255,255,255,.55); }
-.m-menu__foot a { color: #fff; }
+.m-menu__foot { display: flex; justify-content: space-between; font: 500 11px/1.4 var(--grotesk); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.m-menu__foot a { color: var(--ink); }
 html.menu-lock, html.menu-lock body { overflow: hidden; }
 @media (width <= 1024px) { .app-nav__menu { display: inline-flex; } }
 @media (width <= 350px) { .app-nav__menu { padding: 0 13px; } .app-nav__menu-label { display: none; } }
@@ -86,7 +77,7 @@ html.menu-lock, html.menu-lock body { overflow: hidden; }
 /* phone home hero: the intro lines sat on top of the flying card wall and were hard to read */
 @media (width <= 640px) {
   .hero { z-index: 30; pointer-events: none; } .hero a { pointer-events: auto; } .hero__texts { position: relative; z-index: 2; }
-  .hero__texts::before { content: ''; position: absolute; inset: -56px -24px -32px; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.92) 0, rgba(0,0,0,.78) 55%, rgba(0,0,0,0) 100%); }
+  .hero__texts::before { content: ''; position: absolute; inset: -56px -24px -32px; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(255,255,255,.94) 0, rgba(255,255,255,.8) 55%, rgba(255,255,255,0) 100%); }
 }
 
 /* touch screens: small text links get a ~44px tap area; padding + equal negative margin keeps the layout identical */
@@ -94,3 +85,6 @@ html.menu-lock, html.menu-lock body { overflow: hidden; }
   .app-nav__logo { padding: 14px 10px; margin: -14px -10px; }
   .t-cta, .app-footer__link, .app-footer a, .ct-facts a, .m-menu__foot a { padding: 12px 6px; margin: -12px -6px; }
 }
+
+/* 12-13: the (talk)/(talks) tickers read as glitches in a serif headline; the word stands still */
+.hero__marquee-track,.start__marquee-track{animation:none}

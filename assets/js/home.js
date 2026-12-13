@@ -31,6 +31,26 @@ const CATS = [
   c('pendants', 3, 7, 6, 9, 15).concat(c('rings', 1, 4), c('chains', 14), c('pendants', 11)), // Custom
 ];
 const texIndex = n => FILES.indexOf(n);
+// hero slots: [x (share of width from centre), y (share of height, up), z, scale, ry, rz, photo]
+// photos picked for clean backgrounds and no clutter (no hands, logos, people or busy colour)
+const HERO_D = [
+  [-.015, -.17, 60, 2.05, -.12, .02, 'watchhd-05'],   // centre: the yellow-gold Day-Date, same as the 3D one below
+  [.215, -.15, -120, 1.4, -.3, -.03, 'chains-05'],
+  [-.235, .02, -260, 1.15, .32, .04, 'watchhd-03'],
+  [.4, -.33, -60, 1.25, -.22, .05, 'pendants-10'],
+  [.115, .25, -420, .95, -.15, -.05, 'watchhd-08'],
+  [-.12, .27, -480, .85, .2, .03, 'pendants-03'],
+  [.56, -.24, -220, 1.05, -.4, .04, 'chains-04'],
+  [-.03, -.5, -320, 1.05, .1, -.04, 'bracelets-04'],
+  [.25, -.47, -520, .85, -.2, .06, 'rings-04'],
+];
+const HERO_M = [ // phone: the band between the headline and the intro lines
+  [.02, -.06, 40, 1.4, -.1, .02, 'watchhd-05'],
+  [-.33, -.02, -200, .95, .35, .05, 'chains-05'],
+  [.35, .0, -260, .9, -.35, -.05, 'watchhd-03'],
+  [.27, -.17, -120, .72, -.25, .06, 'pendants-10'],
+  [-.27, -.19, -380, .7, .3, -.04, 'watchhd-08'],
+];
 const N = 84, CW = 112, CH = CW * 4 / 3;
 
 // ---------- story timeline ----------
@@ -115,10 +135,19 @@ const v3 = new THREE.Vector3();
 const F = {
   scatter(i, c, t, P) {
     const o = S(), r = c.r;
-    const off = r[2] < (phone ? .88 : .74), side = r[0] < .5 ? -1 : 1;
-    o.x = off ? side * (W * .62 + r[5] * W * .4) : (r[0] - .5) * W * 1.05;
+    // hero (12-13 redesign): a few hand-placed, clean pieces framing the headline instead of a random cloud;
+    // every other card waits off-screen and only flies in when the ring forms
+    const SL = phone ? HERO_M : HERO_D;
+    if (i < SL.length) {
+      const [x, y, z, sc, ry, rz, tex] = SL[i];
+      o.x = x * W + Math.sin(t * .3 + i * 1.7) * 6; o.y = y * H + P * H * (.22 + i * .025) + Math.cos(t * .26 + i) * 7; o.z = z;
+      o.rx = Math.sin(t * .35 + i) * .05; o.ry = ry + Math.sin(t * .28 + i * 2) * .06; o.rz = rz;
+      o.s = sc * (phone ? W / 390 : H / 696); o.tex = texIndex(tex); return o;
+    }
+    const side = r[0] < .5 ? -1 : 1; // parked well past the edge and unseen; they fade in on the way to the ring
+    o.x = side * (W * .95 + r[5] * W * .4);
     o.y = (r[1] - .5) * H * 1.2 + P * H * .35 * (r[6] + .5) + Math.sin(t * .25 + i) * 10;
-    o.z = off ? -300 : -520 + r[6] * 700;
+    o.z = -300; o.o = 0;
     o.rx = (r[3] - .5) * 1.4 + Math.sin(t * .4 + i) * .15; o.ry = (r[4] - .5) * 1.6 + Math.cos(t * .3 + i) * .2; o.rz = (r[5] - .5) * .9;
     o.s = .95 + r[4] * .6; o.tex = i % FILES.length; return o;
   },
@@ -269,7 +298,7 @@ function drawRuler(prog) {
   if (ruler.width !== Math.round(r.width * d) || ruler.height !== Math.round(r.height * d)) { ruler.width = Math.round(r.width * d); ruler.height = Math.round(r.height * d); }
   ctx.clearRect(0, 0, ruler.width, ruler.height);
   const gap = 6 * d, n = Math.floor(ruler.height / gap), on = prog * n;
-  for (let j = 0; j <= n; j++) { const near = Math.abs(j - on); ctx.fillStyle = near < 1.5 ? '#faf7f2' : 'rgba(250,247,242,.22)'; const w = j % 5 === 0 ? ruler.width * .7 : ruler.width * .4; ctx.fillRect(0, j * gap, w, Math.max(1, d)); }
+  for (let j = 0; j <= n; j++) { const near = Math.abs(j - on); ctx.fillStyle = near < 1.5 ? '#141414' : 'rgba(20,20,20,.18)'; const w = j % 5 === 0 ? ruler.width * .7 : ruler.width * .4; ctx.fillRect(0, j * gap, w, Math.max(1, d)); }
 }
 
 // sections on/off

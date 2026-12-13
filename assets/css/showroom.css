@@ -7,17 +7,17 @@
 /* ============ STAGE (hero -> quote -> heading) ============ */
 #stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--night); }
 
-#hero { position: absolute; inset: 0; z-index: 1; background: #000; }
+#hero { position: absolute; inset: 0; z-index: 1; background: var(--paper); }
 /* five reels at full height, each 9:16 at its own size (no upscaling), centred, edges run off-screen */
-#hero .wall { position: absolute; inset: 0; display: flex; justify-content: center; gap: 2px; overflow: hidden; background: #000; }
+#hero .wall { position: absolute; inset: 0; display: flex; justify-content: center; gap: 6px; overflow: hidden; background: var(--paper); }
 #hero .wall__col { flex: none; height: 100%; aspect-ratio: 9 / 16; overflow: hidden; opacity: 0; transition: opacity 1.2s ease; }
 #hero .wall__col.on { opacity: 1; }
 #hero .wall__col video { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-aspect-ratio: 1/1) { #hero .wall__col { display: none; } #hero .wall__col--c { display: block; width: 100%; aspect-ratio: auto; } }
 #hero::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0)); pointer-events: none; }
 #hero .lockup { position: absolute; left: 10px; right: 10px; bottom: 0; color: #fff; z-index: 2; }
-#hero .kicker { font-family: var(--grotesk); font-weight: 900; text-transform: uppercase; font-size: clamp(9px, .83vw, 12px); letter-spacing: .02em; margin: 0 0 .2em 8px; }
-#hero h1 { font-family: var(--display); font-weight: 600; font-stretch: 125%; text-transform: uppercase; line-height: .8; font-size: clamp(11px, 1.8vw, 29px); letter-spacing: 0; display: flex; justify-content: flex-start; width: 100%; overflow: hidden; padding-left: 8px; margin: 0; }
+#hero .kicker { font-family: var(--grotesk); font-weight: 500; text-transform: uppercase; font-size: clamp(10px, .8vw, 12px); letter-spacing: var(--track); margin: 0 0 .2em 8px; }
+#hero h1 { font-family: var(--display); font-weight: 400; text-transform: none; line-height: 1; font-size: clamp(14px, 2.6vw, 42px); letter-spacing: .06em; display: flex; justify-content: flex-start; width: 100%; overflow: hidden; padding-left: 8px; margin: 0; }
 #hero h1 span { display: inline-block; transform: translateY(110%); }
 
 #quote { position: absolute; left: 50%; bottom: 0; z-index: 2; background: var(--cream); color: var(--ink); width: 73.6vw; height: 74vh; display: flex; align-items: center; justify-content: center; }
@@ -29,9 +29,9 @@
 #quote .qstats .sep { width: 14px; height: 14px; opacity: .8; color: var(--ink); }
 #quote .qstats .st { white-space: pre-line; text-align: center; color: var(--ink); }
 #quote .qbtn { position: absolute; left: 50%; transform: translateX(-50%); bottom: 5.5vh; opacity: 0; color: var(--ink); }
-#quote .jheading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; opacity: 0; color: var(--cream); }
+#quote .jheading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; opacity: 0; color: var(--ink); }
 #quote .jheading h2 { font-size: clamp(22px, 2.92vw, 42px); margin: 0; }
-#quote .jheading .sub { color: rgba(250, 247, 242, .65); white-space: pre-line; margin: 0; }
+#quote .jheading .sub { color: var(--ink-soft); white-space: pre-line; margin: 0; }
 
 /* ============ CARDS (sticky stack, every piece full screen) ============ */
 #cards { position: relative; }
@@ -58,9 +58,9 @@
 /* ============ CTA (their footer acquire block, short) ============ */
 .sr-cta { position: relative; z-index: 2; min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; text-align: center; padding: 14vh var(--gutter); background: var(--night); }
 .sr-cta h2 { font-size: clamp(28px, 4.2vw, 64px); margin: 0; }
-.sr-cta__kick, .sr-cta__sub { margin: 0; color: rgba(250, 247, 242, .65); max-width: 34ch; }
-.sr-cta__btn { margin-top: .6rem; font-size: 14px; padding: 18px 34px; border: 1px solid rgba(250, 247, 242, .5); border-radius: 100px; transition: background .3s, color .3s; }
-.sr-cta__btn:hover { background: var(--cream); color: #000; }
+.sr-cta__kick, .sr-cta__sub { margin: 0; color: var(--ink-soft); max-width: 34ch; }
+.sr-cta__btn { margin-top: .6rem; font-size: 14px; padding: 18px 34px; border: 1px solid var(--ink); border-radius: 100px; transition: background .3s, color .3s; }
+.sr-cta__btn:hover { background: var(--ink); color: #fff; }
 
 @media (max-width: 880px) {
   .card .heading .yr, .card .heading .ex { display: none; }
@@ -72,7 +72,7 @@
   /* phones get to the point: the lockup reads as a title, not a footnote */
   #hero .lockup { bottom: 22px; }
   #hero .kicker { font-size: 11px; margin-bottom: .55em; }
-  #hero h1 { font-size: 8.6vw; }
+  #hero h1 { font-size: 10.5vw; }
   #quote .qinner { gap: 32px; }
   #quote .qstats { flex-wrap: wrap; gap: 10px 14px; padding: 0 16px; bottom: 15vh; }
 }

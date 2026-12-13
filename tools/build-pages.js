@@ -11,11 +11,11 @@ const vid = (id, cls = '', card = false) => `<video class="${cls}" data-src="/as
 
 /* ---------------------------------------------------------------- custom */
 const steps = [
-  ['c5-letters', 'THE<br>IDEA', 'Bring the sketch.', 'A name, a logo, a screenshot or a drawing on a napkin. Send it in the DMs and we take it from there.'],
-  ['c3-eagle', 'THE<br>DESIGN', 'See it before it is built.', 'You get the design to look over first, so nothing gets made until it looks right to you.'],
-  ['c8-blue-stone', 'THE<br>STONES', 'Pick what goes in.', 'Straight answers on stones, gold and weight, laid out against your budget.'],
-  ['c4-skull', 'THE<br>BUILD', 'Built in Miami.', 'Your piece gets built, set and finished, and you get updates along the way.'],
-  ['c1-grillz', 'THE<br>DROP', 'Yours, on lock.', 'Pick it up in Miami or have it delivered. A real person on the DM from start to finish.'],
+  ['c5-letters', 'The<br>idea', 'Bring the sketch.', 'A name, a logo, a screenshot or a drawing on a napkin. Send it in the DMs and we take it from there.'],
+  ['c3-eagle', 'The<br>design', 'See it before it is built.', 'You get the design to look over first, so nothing gets made until it looks right to you.'],
+  ['c8-blue-stone', 'The<br>stones', 'Pick what goes in.', 'Straight answers on stones, gold and weight, laid out against your budget.'],
+  ['c4-skull', 'The<br>build', 'Built in Miami.', 'Your piece gets built, set and finished, and you get updates along the way.'],
+  ['c1-grillz', 'The<br>drop', 'Yours, on lock.', 'Pick it up in Miami or have it delivered. A real person on the DM from start to finish.'],
 ];
 const custom = `${head({ title: 'Custom Jewelry Made to Order | Diamond Talk Miami',
   desc: 'Custom chains, pendants, grillz and watches made to order in Miami. Send the idea in the DMs, see the design first, then we build it.',
@@ -27,7 +27,7 @@ ${header}
 <section class="poc-tilt-section" id="pocTiltSection" aria-labelledby="cu-title">
   <div class="poc-orbit-wrap" id="pocOrbitWrap" aria-hidden="true"><canvas class="poc-orbit-canvas" id="pocOrbitCanvas"></canvas></div>
   <div class="poc-center">
-    <h1 class="poc-title" id="cu-title">MADE TO<br>ORDER</h1>
+    <h1 class="poc-title" id="cu-title">Made to<br>order</h1>
     <p class="poc-desc">Custom chains, pendants, grillz and watches,<br>built from your idea in Miami.</p>
     <a href="#start" class="poc-cta">${btn(['START', 'YOURS'])}</a>
   </div>
@@ -57,7 +57,7 @@ ${header}
 </div></section>
 
 <section class="cu-ready" id="start" aria-labelledby="cu-ready-h">
-  <h2 class="cu-ready__h" id="cu-ready-h">READY TO<br>WEAR THE<br>ONE OF ONE?</h2>
+  <h2 class="cu-ready__h" id="cu-ready-h">Ready to<br>wear the<br>one of one?</h2>
   <div class="cu-ready__row"><p>Send the idea and we will start building your next piece.</p><a href="${DM}" target="_blank" rel="noopener" aria-label="Open the Diamond Talk DMs">${btn(['LET’S', 'TALK'])}</a></div>
   <div class="cu-ready__form">
     <div class="cu-ready__img"><img src="/assets/img/custom/form.jpg" alt="Rose gold Rolex Day-Date on its green box" loading="lazy" width="900" height="960"></div>

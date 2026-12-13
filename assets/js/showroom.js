@@ -41,7 +41,7 @@
     .to('#quote .qstats', { opacity: 1, duration: .8, ease: 'power2.out' }, '-=.8')
     .to('#quote .qbtn', { opacity: 1, duration: .6, ease: 'power2.out' }, '-=.4')
     .to({}, { duration: 1 })
-    .to('#quote', { backgroundColor: '#000000', duration: 1.1 })
+    .to('#quote', { backgroundColor: '#ffffff', duration: 1.1 })
     .to(['#quote .qinner', '#quote .qstats', '#quote .qbtn'], { opacity: 0, duration: .7 }, '<')
     .to('#quote .jheading', { opacity: 1, duration: .8, ease: 'power2.out' }, '-=.35')
     .to({}, { duration: .5 });

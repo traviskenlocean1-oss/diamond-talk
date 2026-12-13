@@ -129,7 +129,7 @@
       const ang = d.a + rot, wob = Math.sin(ang * 1.6) * (.18 + d.z * .75);
       const x = cX + Math.cos(ang) * (d.r + wob) + px * (.1 + d.z * .25), y = cY + Math.sin(ang) * (d.r * ORBIT.ellipse + wob) + py * (.1 + d.z * .25);
       const a = d.alpha * (1 - Math.max(0, (d.r / maxR - .93) / .07)); if (a < .01) continue;
-      ctx.beginPath(); ctx.arc(x, y, d.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, d.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(148,116,58,${a * .7})`; ctx.fill();
     }
   }
   addEventListener('resize', () => { cw = ch = 0; }, { passive: true });
@@ -168,12 +168,12 @@
       lr.appendChild(w);
     });
     lr.setAttribute('aria-label', text);
-    letters.forEach(s => { s.style.color = '#6b6b6b'; });
+    letters.forEach(s => { s.style.color = '#cfcac2'; });
     let shown = 0; // only recolor the letters that crossed since the last frame
     const upd = () => {
       const r = lr.getBoundingClientRect(), vh = innerHeight, startY = vh * .7, endY = startY - vh * .45;
       const filled = Math.floor(clamp((startY - r.top) / (startY - endY), 0, 1) * letters.length);
-      for (let i = Math.min(filled, shown); i < Math.max(filled, shown); i++) letters[i].style.color = i < filled ? '#fff' : '#6b6b6b';
+      for (let i = Math.min(filled, shown); i < Math.max(filled, shown); i++) letters[i].style.color = i < filled ? '#141414' : '#cfcac2';
       shown = filled;
     };
     addEventListener('scroll', onFrame(upd), { passive: true }); addEventListener('resize', upd); upd();

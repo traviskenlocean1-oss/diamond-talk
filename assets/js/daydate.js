@@ -19,7 +19,7 @@ async function init(root) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { root.classList.add('no-gl'); return; }
-  await Promise.all(['700 40px Inter', '600 40px Inter', '400 40px "Krona One"'].map(f => document.fonts.load(f).catch(() => {})));
+  await Promise.all(['700 40px Inter', '600 40px Inter', '400 40px "Libre Caslon Display"', '500 40px Jost', '400 40px Jost'].map(f => document.fonts.load(f).catch(() => {})));
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
   const scene = new THREE.Scene(); scene.environment = studioEnvironment(renderer);
   const { watch, parts, M } = buildWatch(renderer);
@@ -60,7 +60,7 @@ async function init(root) {
     W = stage.clientWidth; H = stage.clientHeight; phone = W < 768;
     renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 1.75)); renderer.setSize(W, H, false);
     cam.aspect = W / H; cam.updateProjectionMatrix();
-    // re-fit the big type to the width (Krona One is far wider than the reference's Nekst)
+    // re-fit the big type to the width (Libre Caslon caps, re-fit so the two words always span the screen)
     const t = el.title, spans = t.querySelectorAll('b');
     t.style.setProperty('--tsize', '100px'); const gap = phone ? .34 * W : .27 * W;
     const wText = [...spans].reduce((a, s) => a + s.getBoundingClientRect().width, 0);

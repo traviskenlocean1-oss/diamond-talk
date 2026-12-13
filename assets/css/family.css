@@ -1,7 +1,8 @@
 /* /family/ = richardmille.com/friends-and-partners. Values from their CSS + live boxes at 1512x696,
    1920x1080 and 390: hero 100vh video, title block half the container, 3 parallax columns of 5:3
    masked cards (hover: picture to .4 + scale 1.05), uppercase names 22/24. */
-body.family { background: #000; color: #fff; }
+body.family { background: var(--paper); color: var(--ink); }
+.friends .hero { color: #fff; }
 .friends .container { padding: 0 56px; }
 
 .friends .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
@@ -9,7 +10,7 @@ body.family { background: #000; color: #fff; }
 .friends .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .55) 100%); pointer-events: none; }
 .friends .hero > .container { position: relative; z-index: 1; height: 100%; display: flex; align-items: flex-end; padding-bottom: 118px; box-sizing: border-box; }
 .friends .hero__container { width: 50%; }
-.friends .hero__title { margin: 0 0 16px -2px; font: 400 clamp(44px, 5.8vw, 88px)/1 var(--display); letter-spacing: -.045em; }
+.friends .hero__title { margin: 0 0 16px -2px; font: 400 clamp(52px, 6.6vw, 104px)/1 var(--display); letter-spacing: -.015em; }
 .friends .hero__text { margin: 0 0 36px; padding-right: 12%; font: 300 22px/32px var(--grotesk); }
 .friends .home-arrow { display: block; width: 60px; height: 60px; color: #fff; }
 .friends .home-arrow svg { width: 100%; height: 100%; display: block; transition: transform .5s cubic-bezier(.215, .61, .355, 1); }
@@ -17,19 +18,19 @@ body.family { background: #000; color: #fff; }
 
 .friends__list { display: flex; flex-wrap: wrap; margin: 170px 0; }
 .friends__col { max-width: 33.33%; width: 100%; will-change: transform; }
-.friends__block { box-sizing: border-box; display: flex; flex-direction: column; margin: 0 0 80px; padding: 0 8px; width: 100%; color: #fff; text-decoration: none; transition: all .5s cubic-bezier(.215, .61, .355, 1); }
-.friends__mask { display: block; overflow: hidden; padding-bottom: 60%; position: relative; background: #000; }
+.friends__block { box-sizing: border-box; display: flex; flex-direction: column; margin: 0 0 80px; padding: 0 8px; width: 100%; color: var(--ink); text-decoration: none; transition: all .5s cubic-bezier(.215, .61, .355, 1); }
+.friends__mask { display: block; overflow: hidden; padding-bottom: 60%; position: relative; background: var(--stone); }
 .friends__img, .friends__vid { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate3d(-50%, -50%, 0); transition: all 1s cubic-bezier(.215, .61, .355, 1); }
-.friends__img { background: #000; }
+.friends__img { background: var(--stone); }
 .friends__vid { opacity: 0; }
 .friends__block:hover .friends__img { opacity: .4; transform: translate3d(-50%, -50%, 0) scale(1.05); }
 .friends__block.is-playing .friends__vid { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1.05); }
-.friends__title { margin: 20px 0 0; font: 400 20px/24px var(--display); letter-spacing: -.02em; text-transform: uppercase; overflow-wrap: anywhere; }
-.friends__line { margin: 8px 0 0; font: 400 12px/1.4 var(--mono); color: rgba(255, 255, 255, .55); }
+.friends__title { margin: 20px 0 0; font: 400 26px/1.1 var(--display); letter-spacing: -.005em; text-transform: none; overflow-wrap: anywhere; }
+.friends__line { margin: 8px 0 0; font: 400 11px/1.4 var(--grotesk); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
 
 .fam-cta { padding: 0 56px 140px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.fam-cta .t-mono { margin: 0; color: var(--gold, #d9b779); font-size: 12px; }
-.fam-cta__h { margin: 0; font: 400 clamp(34px, 5vw, 72px)/1 var(--display); letter-spacing: -.045em; }
+.fam-cta .t-mono { margin: 0; color: var(--gold); font-size: 11px; letter-spacing: var(--track); text-transform: uppercase; }
+.fam-cta__h { margin: 0; font: 400 clamp(40px, 5.6vw, 84px)/1 var(--display); letter-spacing: -.015em; }
 .fam-cta__a { margin-top: 18px; text-decoration: none; }
 
 @media only screen and (max-width: 991px) {
