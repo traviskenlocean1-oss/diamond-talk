@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero__text-3{margin-left:calc(var(--step)*2)}
 .hero__text-3 a{text-decoration:underline;text-underline-offset:.15em}
 @media (width<=1024px){.hero__container{padding-top:8.5rem;padding-bottom:3rem}.hero__title{font-size:var(--font-size-tablet-h1);align-items:flex-start;gap:var(--space-8);flex-direction:column;padding:0}.hero__title-group-2{align-self:flex-end}.hero__texts{--step:12.5rem}}
-@media (width<=640px) and (aspect-ratio<=1){.hero__container{padding-top:6.5rem;padding-bottom:2rem}.hero__title{font-size:var(--font-size-mobile-h1)}.hero__texts{--step:6.625rem}.hero__text-1{max-width:14.75rem}.hero__text{text-shadow:0 0 14px #fff,0 0 4px #fff}.hero__text-2{max-width:14.375rem}}
+@media (width<=640px) and (aspect-ratio<=1){.hero__container{padding-top:6.5rem;padding-bottom:2rem}.hero__title{font-size:var(--font-size-mobile-h1)}.hero__texts{--step:6.625rem}.hero__text-1{max-width:14.75rem}.hero__text-2{max-width:14.375rem}}
 
 /* library */
 .library{height:100svh;position:relative;overflow:hidden}
