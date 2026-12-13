@@ -88,3 +88,9 @@ html.menu-lock, html.menu-lock body { overflow: hidden; }
   .hero { z-index: 30; pointer-events: none; } .hero a { pointer-events: auto; } .hero__texts { position: relative; z-index: 2; }
   .hero__texts::before { content: ''; position: absolute; inset: -56px -24px -32px; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.92) 0, rgba(0,0,0,.78) 55%, rgba(0,0,0,0) 100%); }
 }
+
+/* touch screens: small text links get a ~44px tap area; padding + equal negative margin keeps the layout identical */
+@media (pointer: coarse) {
+  .app-nav__logo { padding: 14px 10px; margin: -14px -10px; }
+  .t-cta, .app-footer__link, .app-footer a, .ct-facts a, .m-menu__foot a { padding: 12px 6px; margin: -12px -6px; }
+}
