@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day-Date 3D test | Diamond Talk</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/img/dt-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/brand.css">
+<link rel="stylesheet" href="/assets/css/daydate.css">
+<style>body{margin:0;background:#000;color:#faf7f2;font-family:var(--grotesk)}.pad{height:60vh;display:grid;place-items:center;font:400 14px var(--grotesk);opacity:.6}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<div class="pad">(piece page hero sits above here)</div>
+<section class="dd3" aria-label="The Day-Date, in 3D">
+  <div class="dd3__stage">
+    <svg class="dd3__arc" data-l="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.4"/></svg>
+    <h2 class="dd3__title" data-l="title"><b>Day</b><span class="gap"></span><b>Date</b></h2>
+    <p class="dd3__model" data-l="model"><small>Gold</small>40 mm</p>
+    <div class="dd3__lines" data-l="lines" aria-hidden="true"><p>The</p><p>President,</p><p>yellow gold,</p><p>black stick</p><p>dial /</p></div>
+    <div class="dd3__vert" data-l="vert" aria-hidden="true">Day-Date 40</div>
+    <canvas class="dd3__canvas" aria-label="Diamond Talk's Day-Date 40 in yellow gold, turning as you scroll"></canvas>
+    <div class="dd3__notes r" data-l="notes-r">
+      <span class="k">Bezel</span><p>Fluted yellow gold. It catches light from every angle without a single stone.</p>
+      <span class="k">Day window</span><p>The day spelled out in full across the top. The detail that made it the President.</p>
+    </div>
+    <div class="dd3__notes l" data-l="notes-l">
+      <div class="dd3__dots" aria-hidden="true"><i></i><i></i></div>
+      <span class="k">Dial</span><p>Black stick dial. The cleanest face Rolex makes, nothing on it that does not need to be there.</p>
+      <span class="k">Bracelet</span><p>The full President bracelet in yellow gold, sourced by Diamond Talk.</p>
+    </div>
+    <div class="dd3__tag" data-l="tag" aria-hidden="true">DD<br>—40</div>
+    <div class="dd3__parts" data-l="parts" aria-hidden="true"></div>
+    <div class="dd3__end" data-l="end">
+      <h2>Factory clean or fully iced.<br><em>Which way do you wear it?</em></h2>
+      <a href="https://ig.me/m/diamondtalkonly" target="_blank" rel="noopener">+ Order yours +</a>
+    </div>
+    <div class="dd3__fallback" style="background-image:url(/assets/img/wide/13-daydate-black-a.jpg)"></div>
+  </div>
+</section>
+<div class="pad">(rest of the piece page)</div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>const lenis = new Lenis(); window.__lenis = lenis; (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());</script>
+<script type="module" src="/assets/js/daydate.js"></script>
+</body></html>

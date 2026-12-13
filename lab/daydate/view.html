@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day-Date model check</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:radial-gradient(60% 70% at 50% 45%,#f4f4f4 0,#e3e3e3 60%,#d2d2d2 100%)}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { buildWatch, studioEnvironment } from '/assets/js/daydate-model.js';
+const q = new URLSearchParams(location.search);
+await document.fonts.load('700 40px Inter'); await document.fonts.load('600 40px Inter');
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setSize(innerWidth, innerHeight, false);
+renderer.toneMapping = THREE[q.get('tm') || 'NeutralToneMapping']; renderer.toneMappingExposure = +(q.get('exp') || 1);
+const scene = new THREE.Scene();
+if (q.get('env') === 'room') { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; }
+else scene.environment = studioEnvironment(renderer);
+const { watch, parts } = buildWatch(renderer); scene.add(watch); window.__parts = parts;
+if (q.has('noglass')) parts.crystal.visible = false;
+const cam = new THREE.PerspectiveCamera(+(q.get('fov') || 20), innerWidth / innerHeight, 1, 2000);
+const V = { front: [0, 0, 1, 0], three: [0.55, 0.25, 0.8, 0], side: [1, 0.05, 0.02, 0], back: [0, -0.3, -1, 0], top: [0, 1, 0.25, 0], dial: [0.1, 0.12, 1, 1], crown: [0.85, 0.15, 0.5, 2], bracelet: [0.3, 0.4, 0.6, 3] }[q.get('v') || 'three'];
+const dist = +(q.get('d') || [210, 80, 60, 110][V[3]]);
+const tgt = [new THREE.Vector3(0, -6, -18), new THREE.Vector3(0, 0, 1.5), new THREE.Vector3(21, 0, 0), new THREE.Vector3(0, 27, -14)][V[3]];
+cam.position.copy(new THREE.Vector3(V[0], V[1], V[2]).normalize().multiplyScalar(dist).add(tgt)); cam.lookAt(tgt);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.copy(tgt); ctl.update();
+renderer.setAnimationLoop(() => { renderer.render(scene, cam); });
+setTimeout(() => window.__ready = true, 800);
+</script></body></html>
