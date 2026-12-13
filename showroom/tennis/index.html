@@ -61,12 +61,28 @@
       if (open) { m.hidden = false; requestAnimationFrame(() => m.classList.add('is-open')); window.__lenis && window.__lenis.stop(); }
       else { m.classList.remove('is-open'); setTimeout(() => { if (!m.classList.contains('is-open')) m.hidden = true; }, 450); window.__lenis && window.__lenis.start(); } };
     b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
-    m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    m.addEventListener('click', e => { if (e.target.closest('a') && !e.defaultPrevented) set(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && h.classList.contains('is-menu')) { set(false); b.focus(); } });
     const here = location.pathname.split('/')[1], peeks = m.querySelectorAll('[data-peek]');
     m.querySelectorAll('.m-menu__link').forEach(a => { const href = a.getAttribute('href'); if (href.split('/')[1] === here) a.setAttribute('aria-current', 'page');
       const peek = on => peeks.forEach(p => p.classList.toggle('is-on', on && p.dataset.peek === href));
       a.addEventListener('mouseenter', () => peek(true)); a.addEventListener('mouseleave', () => peek(false)); a.addEventListener('focus', () => peek(true)); a.addEventListener('blur', () => peek(false)); });
+  })();
+  // page change (Travis 12-13): a dark panel rises with the name of where you're going, then lifts off the new page
+  (() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.documentElement, pt = document.createElement('div'); pt.className = 'pt'; pt.setAttribute('aria-hidden', 'true');
+    pt.innerHTML = '<span class="pt__word"><span></span></span>'; document.body.appendChild(pt); const word = pt.querySelector('.pt__word span');
+    const NAMES = { '': 'Diamond Talk', showroom: 'Showroom', custom: 'Custom', family: 'Family', contact: 'Contact' };
+    const name = u => NAMES[u.pathname.split('/')[1]] || 'Diamond Talk';
+    let into; try { into = sessionStorage.getItem('dt-pt'); sessionStorage.removeItem('dt-pt'); } catch (e) {}
+    if (into) { word.textContent = into; root.classList.add('pt-in'); scrollTo(0, 0);
+      const go = () => requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.add('pt-go'); setTimeout(() => root.classList.remove('pt-in', 'pt-go'), 1500); }));
+      document.readyState === 'loading' ? addEventListener('DOMContentLoaded', go) : go(); }
+    document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+      const u = new URL(a.href, location.href); if (u.origin !== location.origin || (u.hash && u.pathname === location.pathname)) return;
+      e.preventDefault(); word.textContent = name(u); try { sessionStorage.setItem('dt-pt', word.textContent); } catch (err) {}
+      root.classList.remove('pt-in', 'pt-go'); root.classList.add('pt-out'); setTimeout(() => { location.href = u.href; }, 820); }, true);
+    addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('pt-out', 'pt-in', 'pt-go'); });
   })();</script>
 </header>
 

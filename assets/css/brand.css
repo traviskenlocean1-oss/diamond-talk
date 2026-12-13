@@ -129,3 +129,20 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
 /* hero, shortcut and closing line: text in the page colour on a difference blend, so it reads dark on the page
    and flips to an icy negative wherever a photo passes under it (Travis liked this, 12-13) */
 .hero__container,.shortcut,.start__title{mix-blend-mode:difference;color:var(--paper)}
+
+/* ============ PAGE CHANGE (Travis 12-13) ============
+   out: a dark panel (the menu's colour) rises from the bottom, the page name rises into it, then we navigate.
+   in:  the new page opens under the panel, the name leaves upward, the panel lifts off and the page settles from 1.08 */
+.pt{position:fixed;inset:0;z-index:1000;background:#0e0d0c;display:grid;place-items:center;pointer-events:none;visibility:hidden;transform:translateY(101%)}
+.pt__word{display:block;overflow:hidden;padding:.06em .1em .02em;font:600 clamp(44px,11vw,190px)/.82 var(--grotesk);letter-spacing:-.04em;text-transform:uppercase;color:var(--paper);white-space:nowrap}
+.pt__word span{display:block;transform:translateY(105%)}
+html.pt-out .pt{visibility:visible;pointer-events:auto;transform:none;transition:transform .7s cubic-bezier(.76,0,.24,1)}
+html.pt-out .pt__word span{transform:none;transition:transform .6s cubic-bezier(.2,.8,.2,1) .3s}
+html.pt-out main{opacity:.5;transition:opacity .7s ease}
+html.pt-in .pt{visibility:visible;transform:none}
+html.pt-in .pt__word span{transform:none}
+html.pt-in main{transform:scale(1.08);transform-origin:50% 50vh}
+html.pt-go .pt{transform:translateY(-101%);transition:transform .9s cubic-bezier(.76,0,.24,1) .2s}
+html.pt-go .pt__word span{transform:translateY(-105%);transition:transform .45s cubic-bezier(.5,0,.75,0)}
+html.pt-go main{transform:none;transition:transform 1.3s cubic-bezier(.16,1,.3,1) .2s}
+@media (width<=640px){.pt__word{font-size:clamp(40px,14vw,72px)}}

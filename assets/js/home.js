@@ -179,6 +179,11 @@ const F = {
   },
   wide(i, c, t, P) { return F.cyl(i, c, t, P, 1); },
   wall(i, c, t, P) {
+    if (phone) { // phone: the cards pour into the reel's frame and fade, the video takes over
+      const o = S(), r = c.r;
+      o.x = box.wall.x + (r[0] - .5) * box.wall.w * .5; o.y = box.wall.y + (r[1] - .5) * box.wall.h * .4; o.z = -260;
+      o.s = .45; o.o = 0; o.tex = (i * 7) % FILES.length; return o;
+    }
     const o = S(), cols = 12, col = i % cols, row = Math.floor(i / cols), s = phone ? W / 300 : 1.5 * H / 696, px = CW * s + 14, py = CH * s + 14;
     const drift = (P - WALL_IN) * WALL_DRIFT / (WALL_OUT - WALL_IN);
     v3.set((col - (cols - 1) / 2) * px + drift + (row % 2) * px * .5, (row - 3) * py, 0).applyMatrix4(wallM);
@@ -337,6 +342,7 @@ function drawRuler(prog) {
 }
 
 // sections on/off
+const libVideo = SMALL ? document.querySelector('.library__video') : null;
 const secs = { hero: document.querySelector('.hero'), library: document.querySelector('.library'), categories: document.querySelector('.categories'), shortcut: document.querySelector('.shortcut') };
 const ride = document.querySelector('.shortcut__ride');
 const rideChars = split(document.querySelector('.shortcut__title'));
@@ -394,6 +400,13 @@ function frame(now) {
   scrubChars(libChars, libIn * (1 - libOut), 1);
   libTexts.forEach((p, j) => fadeBlock(p, clamp((P - WALL_IN - j * .15) / .35) * (1 - clamp((P - WALL_OUT + .48 + j * .12) / .25))));
   vis(secs.library, libIn * (1 - libOut));
+  if (libVideo) { // phone reel: in as the cards land in its frame, out as they leave for the categories
+    const v = clamp((P - WALL_IN + .45) / .4) * (1 - clamp((P - WALL_OUT + .05) / .4));
+    libVideo.style.opacity = v.toFixed(3); libVideo.style.transform = 'scale(' + (1.06 - .06 * v).toFixed(4) + ')';
+    if (!libVideo.src && P > WALL_IN - 1.6) { libVideo.preload = 'auto'; libVideo.src = libVideo.dataset.src; } // load it while the cylinder turns
+    if (v > 0 && libVideo.paused) libVideo.play().catch(() => {});
+    else if (v === 0 && !libVideo.paused) libVideo.pause();
+  }
 
   // categories: list in 7.9 -> 8.3, arrow follows the item
   const catIn = clamp((P - CAT0 - .1) / .3), catOut = clamp((P - STORY_END - .2) / .6);

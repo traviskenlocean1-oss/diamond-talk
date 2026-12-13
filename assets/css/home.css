@@ -125,6 +125,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .library__copy-2{margin-left:var(--step)}
 @media (width<=1024px){.library__frame{height:auto;min-height:100%;padding:0 0 var(--space-64);flex-direction:column;align-items:stretch}.library__wall{flex:1 0 auto;width:auto;min-height:15rem;position:relative;left:0}.library__container{padding-top:3.5rem}.library__text{gap:var(--space-40);grid-column:1/-1}.library__heading{gap:var(--space-32)}.library__title{font-size:var(--font-size-tablet-h1);max-width:none}}
 @media (width<=640px) and (aspect-ratio<=1){.library__frame{padding-bottom:var(--space-32)}.library__wall{min-height:10rem}.library__container{padding-top:var(--space-32)}.library__text{gap:var(--space-28)}.library__heading{gap:var(--space-20)}.library__title{font-size:var(--font-size-mobile-h1)}.library__copy{--step:8.625rem}.library__copy-1,.library__copy-2{max-width:13.75rem}}
+/* phone (Travis 12-13): the flat card wall read badly on a phone, so the wall area plays a reel instead; the cards
+   pour into it and come back out for the categories */
+.library__video{display:none}
+@media (width<=640px) and (aspect-ratio<=1){.library__video{display:block;position:absolute;top:4.5rem;bottom:0;left:var(--gutter,1rem);right:var(--gutter,1rem);width:calc(100% - 2*var(--gutter,1rem));height:calc(100% - 4.5rem);object-fit:cover;border-radius:10px;background:#0b0b0b;opacity:0;transform:scale(1.06);will-change:opacity,transform}}
 
 /* categories */
 .app-ruler{flex:none;width:1.25rem;position:relative}
