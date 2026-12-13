@@ -42,7 +42,7 @@
 .dd3.no-gl .dd3__fallback{display:block}
 
 @media (max-width:767px){
-  .dd3{height:780vh;height:780svh;--cap:12.5px}
+  .dd3{height:640vh;height:640svh;--cap:12.5px}
   .dd3__title{top:14%;padding:0 4vw}
   .dd3__model{left:5vw;top:auto;bottom:8%;font-size:30px}
   .dd3__notes.r,.dd3__notes.l{left:6vw;right:6vw;width:auto;top:auto;bottom:7%}

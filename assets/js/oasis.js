@@ -17,11 +17,13 @@ if (root) {
 
   // Serein blurs the mask edge (data-blur="24"); on an Iris Xe laptop that full-screen blur dropped frames
   // (worst 184 ms vs 17 ms without, measured 12-12), so the edge stays sharp. The clip is all keyframes (-g 1) so every seek is instant.
-  const MAX_BLUR = 0, RADIUS = 16, SPAN = 3;
+  const MAX_BLUR = 0, RADIUS = 16;
+  let SPAN = 3; // screens for the window to open; phones 1.5 (the window starts near full width there)
   let vw = 0, vh = 0, cover = 1, pre = 0, tail = 0, dur = 0, cur = 0, lastScale = null, lastBlur = null, lastP = -1;
 
   function measure() {
-    vw = innerWidth; vh = innerHeight;
+    vw = innerWidth; vh = innerHeight; SPAN = vw <= 640 ? 1.5 : 3;
+    root.style.setProperty('--span', SPAN * 100 + 'vh');
     mask.setAttribute('viewBox', `-200 -200 ${vw + 400} ${vh + 400}`);
     cover = Math.max(vw / (win.offsetWidth || 1), vh / (win.offsetHeight || 1)) * 2.6;
     const need = h => { const t = Math.max(0, Math.ceil(h - vh)); return t < 8 ? 0 : t; };

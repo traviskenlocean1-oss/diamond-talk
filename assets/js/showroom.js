@@ -32,7 +32,7 @@
   /* ---------- pinned stage: quote rises, widens, turns dark, THE PIECES ---------- */
   gsap.set('#quote', { xPercent: -50, yPercent: 115 });
   gsap.timeline({
-    scrollTrigger: { trigger: '#stage', start: 'top top', end: '+=340%', pin: true, scrub: .6, refreshPriority: 3 },
+    scrollTrigger: { trigger: '#stage', start: 'top top', end: () => innerWidth <= 640 ? '+=210%' : '+=340%', pin: true, scrub: .6, refreshPriority: 3 },
     defaults: { ease: 'none' }
   })
     .to('#quote', { yPercent: 0, duration: 3, ease: 'power1.out' })

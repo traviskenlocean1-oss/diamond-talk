@@ -39,12 +39,15 @@ const N = 84, CW = 112, CH = CW * 4 / 3;
 // faster, so the whole story is ~1.2 screens shorter.
 const CYL = 1.4, CYL_OUT = 2.25, WIDE = 2.7, WALL_IN = 3.9, WALL_OUT = 5.3, CAT0 = WALL_OUT + 1.43;
 const WALL_DRIFT = 63; // px the wall slides over its hold (same distance as before, covered in less scroll)
-const C0 = CAT0 + .79, STEP = 1.293, ITEMS = 7;
+// phones: a category every screen instead of 1.29 (flick scrolling, get to the point; morph length unchanged)
+const SMALL = matchMedia('(max-width: 640px)').matches;
+const C0 = CAT0 + .79, STEP = SMALL ? 1 : 1.293, ITEMS = 7;
 const STOPS = [[0, 'scatter'], [.36, 'scatter'], [CYL, 'cyl'], [CYL_OUT, 'cyl'], [WIDE, 'wide'], [WALL_IN, 'wall'], [WALL_OUT, 'wall'], [WALL_OUT + .71, 'ribbon'], [CAT0, 'cat0']];
 // morph between categories over .6 of a screen (was .4: cards crossed too fast and read as a jump, Travis 12-12)
 for (let k = 1; k < ITEMS; k++) STOPS.push([C0 + STEP * k + .02, 'cat' + (k - 1)], [C0 + STEP * k + .62, 'cat' + k]);
 const STORY_END = C0 + STEP * ITEMS, RIDE = [STORY_END + .15, STORY_END + 2.55];
 STOPS.push([STORY_END + .05, 'cat6'], [STORY_END + .7, 'deck']);
+document.querySelector('.story').style.setProperty('--pinned', (RIDE[1] + 1.01).toFixed(2));
 
 // ---------- renderer ----------
 const canvas = document.querySelector('.story-scene');

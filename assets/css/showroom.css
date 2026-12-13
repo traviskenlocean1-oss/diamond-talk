@@ -69,6 +69,11 @@
   .card .heading { top: calc(8.5vh + 40px); }
   .card .heading .type { padding: 0 12px; }
   #quote { width: 88vw; }
+  /* phones get to the point: the lockup reads as a title, not a footnote */
+  #hero .lockup { bottom: 22px; }
+  #hero .kicker { font-size: 11px; margin-bottom: .55em; }
+  #hero h1 { font-size: 8.6vw; }
+  #quote .qinner { gap: 32px; }
   #quote .qstats { flex-wrap: wrap; gap: 10px 14px; padding: 0 16px; bottom: 15vh; }
 }
 
