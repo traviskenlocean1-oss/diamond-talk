@@ -36,19 +36,26 @@
     </nav>
     <div class="app-nav__right">
       <a href="#" class="app-link app-nav__sign-in" data-roll data-phone hidden>Call</a>
-      <a href="https://ig.me/m/diamondtalkonly" target="_blank" rel="noopener" class="app-button app-button--primary app-button--s"><span class="app-button__skin" aria-hidden="true"></span><span class="app-button__frame"><span class="app-button__content"><span class="app-button__arrow-start" aria-hidden="true"></span><span class="app-button__label">DM to order</span><span class="app-button__arrow-end" aria-hidden="true"></span></span></span></a>
-      <button type="button" class="app-nav__menu" aria-expanded="false" aria-controls="m-menu"><span class="app-nav__menu-label">Menu</span><span class="app-nav__menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <a href="https://ig.me/m/diamondtalkonly" target="_blank" rel="noopener" class="app-nav__dm">DM to order<span aria-hidden="true">↗</span></a>
     </div>
+    <button type="button" class="app-nav__menu" aria-expanded="false" aria-controls="m-menu"><span class="app-nav__menu-open"><svg class="app-nav__slash" viewBox="0 0 6.935 14.888" aria-hidden="true"><path d="M3.669 0 0 14.888h3.247L6.935 0Z" fill="currentColor"/></svg><span class="app-nav__menu-label">Menu</span></span><span class="app-nav__menu-x" aria-hidden="true"></span></button>
   </div>
   <div class="m-menu" id="m-menu" hidden>
+    <div class="m-menu__peeks" aria-hidden="true">
+      <img class="m-menu__peek is-r" data-peek="/" src="/assets/img/cards/watchhd-05.jpg" alt="" loading="lazy">
+      <img class="m-menu__peek is-l" data-peek="/showroom/" src="/assets/img/reels/w1-ap-gold.jpg" alt="" loading="lazy">
+      <img class="m-menu__peek is-r" data-peek="/custom/" src="/assets/img/reels/c3-eagle.jpg" alt="" loading="lazy">
+      <img class="m-menu__peek is-l is-wide" data-peek="/family/" src="/assets/img/family/lamar.jpg" alt="" loading="lazy">
+      <img class="m-menu__peek is-r" data-peek="/contact/" src="/assets/img/reels/k1-storefront.jpg" alt="" loading="lazy">
+    </div>
     <nav class="m-menu__links" aria-label="Menu">
-      <a href="/" class="m-menu__link"><small>00</small>Home</a>
-      <a href="/showroom/" class="m-menu__link"><small>01</small>Showroom</a>
-      <a href="/custom/" class="m-menu__link"><small>02</small>Custom</a>
-      <a href="/family/" class="m-menu__link"><small>03</small>Family</a>
-      <a href="/contact/" class="m-menu__link"><small>04</small>Contact</a>
+      <a href="/" class="m-menu__link">Home</a>
+      <a href="/showroom/" class="m-menu__link">Showroom</a>
+      <a href="/custom/" class="m-menu__link">Custom</a>
+      <a href="/family/" class="m-menu__link">Family</a>
+      <a href="/contact/" class="m-menu__link">Contact</a>
     </nav>
-    <div class="m-menu__foot"><a href="https://www.instagram.com/diamondtalkonly/" target="_blank" rel="noopener">@diamondtalkonly</a><span>Miami, Florida</span></div>
+    <div class="m-menu__foot"><a href="https://www.instagram.com/diamondtalkonly/" target="_blank" rel="noopener">Instagram<span aria-hidden="true">↗</span></a><a href="https://ig.me/m/diamondtalkonly" target="_blank" rel="noopener">DM to order<span aria-hidden="true">↗</span></a><span>Miami, Florida</span></div>
   </div>
   <script>(() => { const h = document.currentScript.closest('header'), b = h.querySelector('.app-nav__menu'), m = h.querySelector('.m-menu');
     const set = open => { b.setAttribute('aria-expanded', open); h.classList.toggle('is-menu', open); document.documentElement.classList.toggle('menu-lock', open);
@@ -57,7 +64,10 @@
     b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
     m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && h.classList.contains('is-menu')) { set(false); b.focus(); } });
-    const here = location.pathname.split('/')[1]; m.querySelectorAll('a').forEach(a => { if (a.getAttribute('href').split('/')[1] === here) a.setAttribute('aria-current', 'page'); });
+    const here = location.pathname.split('/')[1], peeks = m.querySelectorAll('[data-peek]');
+    m.querySelectorAll('.m-menu__link').forEach(a => { const href = a.getAttribute('href'); if (href.split('/')[1] === here) a.setAttribute('aria-current', 'page');
+      const peek = on => peeks.forEach(p => p.classList.toggle('is-on', on && p.dataset.peek === href));
+      a.addEventListener('mouseenter', () => peek(true)); a.addEventListener('mouseleave', () => peek(false)); a.addEventListener('focus', () => peek(true)); a.addEventListener('blur', () => peek(false)); });
   })();</script>
 </header>
 <main class="friends">
