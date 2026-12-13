@@ -17,7 +17,7 @@ const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 // ---------- cards ----------
 // card photos = real Diamond Talk pieces (frames from their own reels/posts), 480x640
 const seq = (c, n, skip = []) => Array.from({ length: n }, (_, i) => c + '-' + String(i + 1).padStart(2, '0')).filter(f => !skip.includes(f));
-const FILES = [...seq('chains', 16), ...seq('pendants', 15, ['pendants-13']), ...seq('bracelets', 9), ...seq('rings', 8), ...seq('watches', 22)];
+const FILES = [...seq('chains', 16), ...seq('pendants', 15, ['pendants-13']), ...seq('bracelets', 9), ...seq('rings', 8), ...seq('watches', 22), ...seq('watchhd', 12)];
 const pad = f => f;
 const c = (k, ...n) => n.map(i => k + '-' + String(i).padStart(2, '0'));
 const CATS = [
@@ -26,7 +26,7 @@ const CATS = [
   c('chains', 1, 2, 3, 4, 8, 9, 10, 11),                             // Tennis
   c('bracelets', 1, 2, 4, 5, 6, 7, 8, 9).concat(c('chains', 15, 16)), // Bracelets
   c('rings', 1, 2, 3, 4, 5, 6, 7, 8),                                // Rings
-  c('watches', 1, 3, 5, 7, 8, 10, 11, 13, 15, 17, 18, 19, 20, 21, 22), // Watches
+  c('watchhd', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),            // Watches (768x1024 HD set: this one shows a single big card)
   c('pendants', 3, 7, 6, 9, 15).concat(c('rings', 1, 4), c('chains', 14), c('pendants', 11)), // Custom
 ];
 const texIndex = n => FILES.indexOf(n);
@@ -148,12 +148,12 @@ F.deck = (i, c, t, P) => {
 function hide(o) { o.o = 0; o.s *= .6; return o; }
 function catTex(k, j) { const l = CATS[k]; return texIndex(l[j % l.length]); }
 const CATF = [
-  (i, c, t, P, k) => { const PH = box.cards.h; // carousel: inside of a turning drum
-    const o = S(), M = 18; if (i >= M) return hide(F.scatter(i, c, t, P));
-    const s = PH * .38 / CH, R = PH * .9, ph = (i / M) * Math.PI * 2 - t * .12 - P * .6;
+  (i, c, t, P, k) => { const PH = box.cards.h; // carousel: outside of a turning drum (front card nearest, sides curve away; Travis 12-12)
+    const o = S(), M = 14; if (i >= M) return hide(F.scatter(i, c, t, P)); // 14 = 2 x the 7 chain photos, so no photo shows twice at once
+    const s = PH * .42 / CH, R = PH * .72, ph = (i / M) * Math.PI * 2 - t * .12 - P * .6;
     const a = Math.atan2(Math.sin(ph), Math.cos(ph));
-    o.x = box.cards.x + W * .2 + R * Math.sin(a); o.z = -R * Math.cos(a) + R * .95; o.y = -PH * .07;
-    o.ry = -a; o.s = s; o.o = clamp((1.35 + Math.min(0, a) * 1 - Math.max(0, a) * 1.6) * 4); o.tex = catTex(k, i); o.clip = 2; return o;
+    o.x = box.cards.x + R * Math.sin(a); o.z = R * Math.cos(a) - R; o.y = -PH * .04;
+    o.ry = a; o.s = s; o.o = clamp((Math.cos(a) - .2) * 4); o.tex = catTex(k, i); o.clip = 2; return o;
   },
   (i, c, t, P, k) => { const PH = box.cards.h; // ring wheel
     const o = S(), inner = 8, outer = 16; if (i >= inner + outer) return hide(F.scatter(i, c, t, P));
@@ -176,10 +176,11 @@ const CATF = [
     o.x = box.cards.x; o.y = R * Math.sin(a) - PH * .02; o.z = R * Math.cos(a) - R; o.rx = -a; o.s = s;
     o.o = Math.cos(a) > .2 ? 1 : 0; o.tex = catTex(k, i); o.clip = 2; return o;
   },
-  (i, c, t, P, k) => { const PH = box.cards.h; // field: loose cloud of small cards
-    const o = S(), r = c.r;
-    o.x = box.cards.x + (r[0] - .5) * box.cards.w * 1.1; o.y = (r[1] - .5) * PH * 1.05 + Math.sin(t * .5 + i) * 8;
-    o.z = -700 + r[2] * 800; o.s = .45 + r[6] * .45; o.ry = (r[4] - .5) * .5; o.rx = (r[3] - .5) * .4; o.tex = catTex(k, i); o.clip = 2; return o;
+  (i, c, t, P, k) => { const PH = box.cards.h; // field: loose cloud, 16 cards so each ring shows twice at most (Travis 12-12)
+    const o = S(), r = c.r, M = 16; if (i >= M) return hide(F.scatter(i, c, t, P));
+    const gx = i % 4, gy = Math.floor(i / 4) % 4; // jittered 4x4 grid so cards spread out instead of clumping
+    o.x = box.cards.x + ((gx + .15 + r[0] * .7) / 4 - .5) * box.cards.w * 1.05; o.y = ((gy + .15 + r[1] * .7) / 4 - .5) * PH * .9 + Math.sin(t * .5 + i) * 8;
+    o.z = -520 + r[2] * 560; o.s = (.85 + r[6] * .45) * Math.min(1.4, PH / 560); o.ry = (r[4] - .5) * .5; o.rx = (r[3] - .5) * .4; o.tex = catTex(k, i < 8 ? i : (i + 6) % 8); o.clip = 2; return o;
   },
   (i, c, t, P, k) => { const PH = box.cards.h; // reveal: one big card, the rest tucked behind it
     const o = S(), s = (PH * .93) / CH; if (i >= 3) return hide(F.scatter(i, c, t, P));

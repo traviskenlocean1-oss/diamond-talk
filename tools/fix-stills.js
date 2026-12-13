@@ -9,6 +9,7 @@ const PICKS = {
   '05-cuban-850-bussdown': { a: 5.7, b: 40.1, c: 47.7 },
   '11-championship-ring': { a: 0.9, b: 15.2, c: 11.6 },
   '12-mt5l-pendant': { a: 16.1 },
+  '07-tennis': { a: 11.9 },
   '15-rm011': { a: 15.1, b: 45.5, c: 28.6 },
 };
 const YC = { '12-mt5l-pendant': .45 };

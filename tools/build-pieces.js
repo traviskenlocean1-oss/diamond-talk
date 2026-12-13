@@ -21,7 +21,7 @@ PIECES.forEach((p, n) => {
   const [k0, v0] = p.notes[0], L = NOTE_LAYOUT[0];
   const photo = `
 	<section class="sec dark photo" data-photo data-target="${L.target}">
-		<div class="frame"><picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/tall/${p.id}-${still}.jpg"><img src="/assets/img/wide/${p.id}-${still}.jpg" alt="${esc(p.name)}, ${esc(k0.toLowerCase())}" loading="lazy"></picture></div>
+		<div class="frame"><picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/tall/${p.id}-${still}.jpg"><img src="/assets/img/comp/${p.id}-${still}.jpg" alt="${esc(p.name)}, ${esc(k0.toLowerCase())}" loading="lazy"></picture></div>
 		<svg class="leader" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/></svg>
 		<span class="tick"></span>
 		<div class="annot" style="${L.style}">
@@ -103,7 +103,7 @@ ${photo}
 	<!-- OUTRO PARALLAX -->
 	<section id="f-outro">
 		<div class="stage">
-			<picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/tall/${p.id}-${outro}.jpg"><img src="/assets/img/wide/${p.id}-${outro}.jpg" alt="${esc(p.name)} by Diamond Talk" loading="lazy"></picture>
+			<picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/tall/${p.id}-${outro}.jpg"><img src="/assets/img/comp/${p.id}-${outro}.jpg" alt="${esc(p.name)} by Diamond Talk" loading="lazy"></picture>
 			<div class="layers">
 				<h2 class="quest t-heading">${esc(p.quest)} <em>${esc(p.questEm)}</em></h2>
 				<h2 class="dossier t-heading">Every piece starts in the DMs. <em>Send yours.</em></h2>
@@ -147,7 +147,7 @@ ${photo}
 		<div class="others-heading"><h2 id="others-title" class="t-heading">More pieces.</h2><a class="t-cta" href="/showroom/">${roll('+ The whole showroom +')}</a></div>
 		<div class="other-grid">${more.map(q => `
 			<article class="other-card">
-				<div class="other-photo"><img src="/assets/img/wide/${q.id}-${alt(q)}.jpg" alt="${esc(q.name)} by Diamond Talk" loading="lazy"></div>
+				<div class="other-photo"><img src="/assets/img/comp/${q.id}-${alt(q)}.jpg" alt="${esc(q.name)} by Diamond Talk" loading="lazy"></div>
 				<div class="other-body">
 					<h3><a class="card-link" href="/showroom/${q.slug}/">${esc(q.name)}</a></h3>
 					<p class="other-sub t-mono">${esc(q.type)}</p>
