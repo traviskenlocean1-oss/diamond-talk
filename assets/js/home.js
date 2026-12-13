@@ -31,9 +31,41 @@ const CATS = [
   c('pendants', 3, 7, 6, 9, 15).concat(c('rings', 1, 4), c('chains', 14), c('pendants', 11)), // Custom
 ];
 const texIndex = n => FILES.indexOf(n);
-// hero cloud: every photo except the cluttered ones (logo watermark, people, mascot, hands, busy backdrops)
-const CLUTTER = ['chains-08', 'pendants-14', 'rings-05', 'rings-08', 'watches-20', 'pendants-07'];
-const CLEAN = FILES.map((f, k) => k).filter(k => !CLUTTER.includes(FILES[k]));
+// hero (Travis 12-13, third pass): the random cloud read "messy" to his friend. Cards are now hand-placed the way
+// madetodisrupt.com frames its headline: a ring of separate cards around the edges that never overlap each other or
+// the small copy, plus two that cross the headline on purpose so "Iced already" / "it (talk)" still go icy.
+// [u, v] = card centre as a share of the screen from the top-left, w = card width in px at the reference size
+// (1512x696 desktop, 390x844 phone), z = depth, ry/rz = turn (left cards face right, right cards face left).
+const HERO_D = [
+  [.205, .40, 140, 20, .32, .05, 'chains-05'],    // crosses "already"
+  [.045, .60, 108, -60, .36, -.04, 'watchhd-03'],
+  [.36, .17, 112, -90, .2, .04, 'pendants-10'],
+  [.52, .52, 165, 40, -.06, -.02, 'watchhd-05'],  // centre piece: the Day-Date (same watch as the 3D one below)
+  [.66, .22, 104, -120, -.22, .05, 'bracelets-02'],
+  [.805, .53, 132, 10, -.3, -.04, 'watchhd-08'],  // crosses the bottom of "it (talk)"
+  [.975, .585, 96, -40, -.38, .05, 'chains-04'],   // right edge, under the headline
+  [.93, .84, 124, -20, -.34, -.03, 'rings-04'],
+  [.70, .90, 118, -110, -.2, .04, 'pendants-03'],
+  [.46, .93, 132, -50, .08, -.05, 'bracelets-04'],
+  [.33, .60, 94, -150, .24, .03, 'rings-03'],
+];
+const HERO_M = [ // phone: headline lines at the top left and right, intro lines at the bottom, cards in the band between
+  [.40, .17, 96, 20, .3, .05, 'chains-05'],       // crosses "already"
+  [.86, .14, 80, -60, -.34, -.05, 'pendants-10'],
+  [.72, .36, 96, 10, -.3, .04, 'watchhd-08'],     // crosses the bottom of "it (talk)"
+  [.10, .36, 84, -40, .34, .04, 'watchhd-03'],
+  [.42, .48, 140, 30, -.1, -.03, 'watchhd-05'],
+  [.86, .55, 90, -100, -.3, -.04, 'bracelets-02'],
+];
+// pointer tilt, after Disrupt: the whole set turns toward the cursor (or a dragging finger) and eases back
+const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const aim = (cx, cy) => { if (scrollY > innerHeight * .6) return; tilt.tx = clamp(cx / innerWidth * 2 - 1, -1, 1); tilt.ty = clamp(cy / innerHeight * 2 - 1, -1, 1); };
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim(e.clientX, e.clientY); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { tilt.tx = tilt.ty = 0; });
+  addEventListener('touchmove', e => { const p = e.touches[0]; if (p) aim(p.clientX, p.clientY); }, { passive: true });
+  addEventListener('touchend', () => { tilt.tx = tilt.ty = 0; }, { passive: true });
+}
 const N = 84, CW = 112, CH = CW * 4 / 3;
 
 // ---------- story timeline ----------
@@ -117,13 +149,24 @@ const v3 = new THREE.Vector3();
 
 const F = {
   scatter(i, c, t, P) {
-    const o = S(), r = c.r;
-    const off = r[2] < (phone ? .88 : .74), side = r[0] < .5 ? -1 : 1;
-    o.x = off ? side * (W * .62 + r[5] * W * .4) : (r[0] - .5) * W * 1.05;
+    const o = S(), r = c.r, SL = phone ? HERO_M : HERO_D;
+    if (i < SL.length) {
+      const [u, v, w, z, ry, rz, tex] = SL[i], k = phone ? W / 390 : H / 696;
+      let x = (u - .5) * W + Math.sin(t * .3 + i * 1.7) * 5, y = (.5 - v) * H + P * H * (.2 + i * .02) + Math.cos(t * .26 + i) * 6, zz = z;
+      // turn the set as one piece (max ~14deg sideways, ~9deg up/down), then slide each card a little against it
+      const gy = tilt.x * .24, gx = tilt.y * .16, depth = .7 + (i % 4) * .15;
+      [x, zz] = [x * Math.cos(gy) + zz * Math.sin(gy), -x * Math.sin(gy) + zz * Math.cos(gy)];
+      [y, zz] = [y * Math.cos(gx) - zz * Math.sin(gx), y * Math.sin(gx) + zz * Math.cos(gx)];
+      o.x = x - tilt.x * 18 * depth; o.y = y + tilt.y * 14 * depth; o.z = zz;
+      o.rx = gx + Math.sin(t * .35 + i) * .04; o.ry = ry + gy + Math.sin(t * .28 + i * 2) * .05; o.rz = rz;
+      o.s = w * k / CW; o.tex = texIndex(tex); return o;
+    }
+    const side = r[0] < .5 ? -1 : 1; // the rest wait past the edge, unseen, and fade in on the way to the ring
+    o.x = side * (W * .95 + r[5] * W * .4);
     o.y = (r[1] - .5) * H * 1.2 + P * H * .35 * (r[6] + .5) + Math.sin(t * .25 + i) * 10;
-    o.z = off ? -300 : -520 + r[6] * 700;
+    o.z = -300; o.o = 0;
     o.rx = (r[3] - .5) * 1.4 + Math.sin(t * .4 + i) * .15; o.ry = (r[4] - .5) * 1.6 + Math.cos(t * .3 + i) * .2; o.rz = (r[5] - .5) * .9;
-    o.s = .95 + r[4] * .6; o.tex = CLEAN[i % CLEAN.length]; return o;
+    o.s = .95 + r[4] * .6; o.tex = i % FILES.length; return o;
   },
   cyl(i, c, t, P, wide = 0) {
     if (i % 2 && !wide) return hide(F.scatter(i, c, t, P));
@@ -230,6 +273,7 @@ function split(el) {
 const heroChars = [...document.querySelectorAll('.hero [data-split]')].flatMap(split);
 const libChars = split(document.querySelector('.library__title'));
 const heroTexts = [...document.querySelectorAll('.hero [data-text]')];
+const heroSec = document.querySelector('.hero');
 const libTexts = [...document.querySelectorAll('.library [data-text]')];
 // entrance: chars rise in on load (premotio is-landing)
 heroChars.forEach((c, j) => c.animate([{ transform: 'translateY(105%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: 250 + j * 28, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
@@ -297,6 +341,7 @@ function stateAt(P) {
 function frame(now) {
   lenis.raf(now);
   const t = clock.getElapsedTime(), P = scrollY / H;
+  tilt.x += (tilt.tx - tilt.x) * .08; tilt.y += (tilt.ty - tilt.y) * .08;
   const st = stateAt(P);
 
   // cards
@@ -323,6 +368,7 @@ function frame(now) {
   const heroOut = clamp((P - .3) / .75);
   scrubChars(heroChars, 1 - heroOut, -1);
   heroTexts.forEach((p, j) => fadeBlock(p, 1 - clamp((P - .2 - j * .05) / .3)));
+  heroSec.style.setProperty('--fade', (1 - clamp((P - .2) / .4)).toFixed(3)); // phone: the paper fade under the intro lines leaves with them
   vis(secs.hero, 1 - heroOut);
 
   // library: title in just before the wall lands (left to right), copy + button after; out just before the wall leaves

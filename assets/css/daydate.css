@@ -1,7 +1,7 @@
 /* Day-Date 3D section. Layout values copied from thewatch.60fps.fr measured at 1512x696:
    hero title 24.3vw (Nekst; we use Krona One, re-fit to width), captions 12.6px = .8333vw,
    right notes at x 72.95vw w 17.4vw, left notes at x 18vw w 13.9vw, vertical label 84px = 5.55vw,
-   big lines 13.33vw (re-fit for Krona), colours #191919 / #bbb on #ebebeb (12-13: back to light with the rest of the site; Caslon + Jost). */
+   big lines 13.33vw (re-fit for Krona), colours #191919 / #bbb on #ebebeb (12-13: back to light with the rest of the site; Inter Tight). */
 .dd3{position:relative;height:900vh;height:900svh;background:var(--stone,#f4f2ee);color:var(--ink,#141414);--cap:max(11px,.8333vw)}
 .dd3__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
   background:radial-gradient(40% 48% at 50% 46%,#fff 0,rgba(255,255,255,0) 100%),radial-gradient(30% 40% at 78% 30%,#ebe7e0 0,rgba(235,231,224,0) 100%),radial-gradient(34% 44% at 18% 72%,#ece8e1 0,rgba(236,232,225,0) 100%),#f4f2ee}

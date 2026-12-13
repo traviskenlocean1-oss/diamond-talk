@@ -1,8 +1,6 @@
 /* Diamond Talk brand layer, loaded after each page's cloned CSS.
-   12-13 (second pass): Travis didn't feel the Caslon (old-money, not Miami iced-out). Default type is now
-   Inter Tight, the modern tight grotesk premotio (the home page's reference) runs. The other candidates stay
-   switchable on the live site with ?type=b|c|d (kept for the tab via sessionStorage) so he can pick by eye:
-     a  Inter Tight (default)   b  Archivo semi-expanded   c  Bodoni Moda   d  Libre Caslon + Jost
+   12-13: Travis picked Inter Tight (over Archivo, Bodoni and Caslon, compared live); Caslon read old-money,
+   not Miami iced-out. One family for everything, headlines 500 and tight.
    Colour = warm off-white page, near-black ink, a deeper stone for quiet surfaces, one muted gold. */
 :root{
   --display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
@@ -17,9 +15,6 @@
   --inverse-bg:var(--stone);--inverse-fg:var(--ink);--inverse-muted:#77716a;
   --track:.12em;
 }
-html[data-type="b"]{--display:"Archivo","Helvetica Neue",Arial,sans-serif;--grotesk:"Archivo","Helvetica Neue",Arial,sans-serif;--d-weight:500;--d-ls:-.02em;--d-lh:.92;--d-stretch:112%}
-html[data-type="c"]{--display:"Bodoni Moda","Didot",Georgia,serif;--grotesk:"Jost","Helvetica Neue",Arial,sans-serif;--d-weight:500;--d-ls:-.02em;--d-lh:.96;--track:.16em}
-html[data-type="d"]{--display:"Libre Caslon Display","Times New Roman",Georgia,serif;--grotesk:"Jost","Helvetica Neue",Arial,sans-serif;--d-weight:400;--d-ls:-.015em;--d-lh:.98;--track:.16em}
 html{font-synthesis:none}
 body{font-family:var(--grotesk);font-weight:400;font-size:.9375rem;line-height:1.5;letter-spacing:0;color:var(--ink);background:var(--paper)}
 ::selection{background:var(--ink);color:#fff}
@@ -51,7 +46,23 @@ body{font-family:var(--grotesk);font-weight:400;font-size:.9375rem;line-height:1
 .app-footer__wordmark text{font-family:var(--grotesk);font-stretch:normal;font-weight:400;letter-spacing:.12em}
 .app-footer{border-top:1px solid var(--line)}
 .d-mono,.t-mono{font-family:var(--grotesk);font-weight:400;font-size:.78rem;letter-spacing:.04em}
-.app-nav__bar{box-shadow:0 1px 0 rgba(20,20,20,.04)}
+/* header (12-13, after madetodisrupt.com): no boxed bar. Logo left, Menu in the middle, DM to order right, all
+   floating straight on the page. The header is a difference layer drawn in the page colour, like the hero title:
+   dark on the page, an icy negative wherever a photo slides under it. Opening the menu turns the blend off. */
+.app-nav{mix-blend-mode:difference}
+.app-nav__bar{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:0;padding-right:0;border-radius:0;overflow:visible}
+.app-nav__links{display:none}
+.app-nav .logo-wordmark{color:var(--paper)}
+.app-nav .logo-mark{filter:invert(1)}
+.app-nav .app-button--primary{color:var(--ink)}
+.app-nav .app-button--primary .app-button__skin{background-color:var(--paper)}
+.app-nav .app-nav__menu{color:var(--paper);border-color:rgba(243,240,234,.45)}
+.app-nav.is-menu{mix-blend-mode:normal}
+.app-nav.is-menu .logo-wordmark{color:var(--ink)}
+.app-nav.is-menu .logo-mark{filter:none}
+.app-nav.is-menu .app-button--primary{color:#fff}
+.app-nav.is-menu .app-button--primary .app-button__skin{background-color:var(--ink)}
+.app-nav.is-menu .app-nav__menu{color:var(--ink);border-color:var(--line)}
 .app-button__arrow-end,.app-button__arrow-start{font-size:.85rem}
 
 /* ---------- phone/tablet menu (nav links hide at <=1024px) ---------- */
@@ -73,15 +84,28 @@ body{font-family:var(--grotesk);font-weight:400;font-size:.9375rem;line-height:1
 .m-menu__foot { display: flex; justify-content: space-between; font: 500 11px/1.4 var(--grotesk); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
 .m-menu__foot a { color: var(--ink); }
 html.menu-lock, html.menu-lock body { overflow: hidden; }
-@media (width <= 1024px) { .app-nav__menu { display: inline-flex; } }
+.app-nav .app-nav__menu { display: inline-flex; }
+@media (width > 640px), (aspect-ratio > 1) {
+  .app-nav__menu { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  /* the open menu: the four pages as giant words in the middle of the screen, the current one in ink */
+  .m-menu { justify-content: center; align-items: center; padding: 110px 40px 40px; }
+  .m-menu__links { align-items: center; }
+  .m-menu__link { border: 0; padding: 0; gap: 0; font-size: clamp(48px, min(12.6vh, 9vw), 138px); font-weight: 500; letter-spacing: -.045em; line-height: 1; color: #b4aea5; }
+  .m-menu__link small { display: none; }
+  .m-menu__link[aria-current="page"] { color: var(--ink); }
+  .m-menu__links:hover .m-menu__link { color: #c9c3ba; }
+  .m-menu__links .m-menu__link:hover { color: var(--ink); }
+  .m-menu__foot { position: absolute; left: 40px; right: 40px; bottom: 32px; }
+}
 @media (width <= 350px) { .app-nav__menu { padding: 0 13px; } .app-nav__menu-label { display: none; } }
 @media (prefers-reduced-motion: reduce) { .m-menu, .m-menu__link, .app-nav__menu-icon i { transition: none; } }
 
 /* phone home hero: the intro lines sat on top of the flying card wall and were hard to read */
 @media (width <= 640px) {
-  .hero { z-index: 30; pointer-events: none; } .hero a { pointer-events: auto; } .hero__texts { position: relative; z-index: 2; }
+  /* the hero must not be its own layer here, or the icy blend can't see the cards under it: lift the text block instead */
+  .hero { pointer-events: none; } .hero a { pointer-events: auto; } .hero .hero__container { z-index: 30; } .hero__texts { position: relative; z-index: 2; }
   /* a page-coloured fade under the blended layer: the small copy stays dark, the title above it still goes icy over photos */
-  .hero::before { content: ''; position: absolute; inset: auto 0 0; height: 46%; z-index: 1; pointer-events: none; background: linear-gradient(to top, var(--paper) 0, var(--paper) 52%, rgba(243,240,234,0) 100%); }
+  .hero::before { content: ''; position: absolute; inset: auto 0 0; height: 46%; z-index: 1; pointer-events: none; opacity: var(--fade, 1); background: linear-gradient(to top, var(--paper) 0, var(--paper) 52%, rgba(243,240,234,0) 100%); }
 }
 
 /* touch screens: small text links get a ~44px tap area; padding + equal negative margin keeps the layout identical */
